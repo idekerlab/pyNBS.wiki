@@ -18,7 +18,7 @@
     Modules: [pyNBS_plotting](https://github.com/huangger/pyNBS/wiki/pyNBS_plotting)
 
 ## Miscellaneous Modules
-1. Gene naming system conversions
+1. Gene naming system conversions <br>
     Modules: [gene_conversion_tools](https://github.com/huangger/pyNBS/wiki/gene_conversion_tools)
 ## [pyNBS Parameters](https://github.com/huangger/pyNBS/wiki/pyNBS-Parameters)
 

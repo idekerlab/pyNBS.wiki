@@ -1,6 +1,6 @@
 # [Home](https://github.com/huangger/pyNBS/wiki)
 ## pyNBS Modules
-+ [gene_conversion_tools]()
++ [gene_conversion_tools](https://github.com/huangger/pyNBS/wiki/gene_conversion_tools)
 + [data_impot_tools](https://github.com/huangger/pyNBS/wiki/data_import_tools)
 + [network_propagation](https://github.com/huangger/pyNBS/wiki/network_propagation)
 + [pyNBS_core](https://github.com/huangger/pyNBS/wiki/pyNBS_core)

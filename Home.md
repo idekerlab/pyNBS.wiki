@@ -1,22 +1,25 @@
 # pyNBS: A Python implementation for network-based stratification of tumor mutations
-## Method description
-## Steps
+## pyNBS Overview
+## pyNBS Steps
+
 1. Loading pyNBS required files <br>
-+ Modules: <br>
- [gene_conversion_tools](https://github.com/huangger/pyNBS/wiki/gene_conversion_tools) <br>
- [data_import_tools](https://github.com/huangger/pyNBS/wiki/data_import_tools) <br>
-2. KNN Graph Laplacian <br>
-+ Modules: <br>
- [pyNBS_core](https://github.com/huangger/pyNBS/wiki/pyNBS_core)
-3. Network propagation <br>
-+ Modules: <br>
- [network_propagation](https://github.com/huangger/pyNBS/wiki/network_propagation)
-4. Sub-sampling and netNMF decomposition <br>
-+ Modules: <br>
- [pyNBS_single](https://github.com/huangger/pyNBS/wiki/pyNBS_single)
-5. Consensus Clustering <br>
-+ Modules: <br>
- [consensus_clustering](https://github.com/huangger/pyNBS/wiki/consensus_clustering)
-6. Plots <br>
-+ Modules: <br>
- [pyNBS_plotting](https://github.com/huangger/pyNBS/wiki/pyNBS_plotting)
+    Modules: [data_import_tools](https://github.com/huangger/pyNBS/wiki/data_import_tools) <br> 
+2. Data subsampling <br>
+    Modules: [pyNBS_core](https://github.com/huangger/pyNBS/wiki/pyNBS_core)<br>
+3. Network Propagation <br>
+    Modules: [network_propagation](https://github.com/huangger/pyNBS/wiki/network_propagation) <br>
+4. Constructing Regularization Network <br>
+    Modules: [pyNBS_core](https://github.com/huangger/pyNBS/wiki/pyNBS_core)<br>
+5. Network-Regularized Non-Negative Matrix Factorization <br>
+    Modules: [pyNBS_single](https://github.com/huangger/pyNBS/wiki/pyNBS_single), [pyNBS_core](https://github.com/huangger/pyNBS/wiki/pyNBS_core)<br>
+6. Consensus Clustering <br>
+    Modules: [consensus_clustering](https://github.com/huangger/pyNBS/wiki/consensus_clustering)
+7. pyNBS Results Summary and Analysis <br>
+    Modules: [pyNBS_plotting](https://github.com/huangger/pyNBS/wiki/pyNBS_plotting)
+
+## Miscellaneous Modules
+1. Gene naming system conversions
+    Modules: [gene_conversion_tools](https://github.com/huangger/pyNBS/wiki/gene_conversion_tools)
+## [pyNBS Parameters](https://github.com/huangger/pyNBS/wiki/pyNBS-Parameters)
+
+## [pyNBS Command Line Execution](https://github.com/huangger/pyNBS/wiki/pyNBS-Command-Line-Execution)

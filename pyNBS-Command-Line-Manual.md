@@ -1,0 +1,1 @@
+this page will describe how to execute the pyNBS algorithm from the command line

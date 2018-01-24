@@ -19,6 +19,8 @@ This function constructs the k-nearest neighbor regularization network graph lap
    * **kn** (optional, _int_, _default=11_): Number of nearest neighbors to add to the regularization network during construction.
    * **verbose** (optional, _bool_, _default=False_): Verbosity flag for reporting on patient similarity network construction steps.
    * **\*\*save_args** (optional, _dict_, _default=None_): Dictionary of strings for saving results.
+     * ```save_args['outdir']```: A string containing the directory path of which to save the resulting graph laplacian of this function. If this parameter is given within **save_args, the function will automatically write the graph laplacian as a .csv to this location.
+     * ```save_args['job_name']```: A string containing a file prefix for the graph laplacian saved in ```save_args['outdir']```. Otherwise the file name will default to ```knnGlap.csv```
 
   #### Returns:
    * **knnGlap** (_pandas.DataFrame_): The graph laplacian of the constructed KNN network to be used for regularizing netNMF.

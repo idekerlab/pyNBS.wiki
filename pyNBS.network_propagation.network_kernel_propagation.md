@@ -1,4 +1,4 @@
-This function performs the random-walk based network propagation of a binary somatic mutation profiles over a given molecular network when a network kernel is pre-computed using the [```network_propagation```](https://github.com/huangger/pyNBS/wiki/pyNBS.network_propagation.network_propagation/_edit) function. The final propagation profile of each tumor is then simply the row sums of all genes marked as mutated in each tumor, rather than having to perform the full network propagation step again after each subsampling of the data. Re-propagating at each subsampling step can be time consuming due to the matrix inversion calculation required by our implementation of the network propagation algorithm. 
+This function performs the random-walk based network propagation of a binary somatic mutation profiles over a given molecular network when a network kernel is pre-computed using the [```network_propagation```][network_propagation_fxn_doc] function. The final propagation profile of each tumor is then simply the row sums of all genes marked as mutated in each tumor, rather than having to perform the full network propagation step again after each subsampling of the data. Re-propagating at each subsampling step can be time consuming due to the matrix inversion calculation required by our implementation of the network propagation algorithm. 
 
 ---
   #### Function Call:
@@ -19,4 +19,6 @@ This function performs the random-walk based network propagation of a binary som
 
 ---
 ##### Additional notes about this function:
- - Similarly to the [```network_propagation```](https://github.com/huangger/pyNBS/wiki/pyNBS.network_propagation.network_propagation) function, we first separate the molecular network into each connected component and then perform network propagation for each connected component and concatenate the resulting propagated matrices along the diagonal for each subgraph.
+ - Similarly to the [```network_propagation```][network_propagation_fxn_doc] function, we first separate the molecular network into each connected component and then perform network propagation for each connected component and concatenate the resulting propagated matrices along the diagonal for each subgraph.
+
+[network_propagation_fxn_doc]: https://github.com/huangger/pyNBS/wiki/pyNBS.network_propagation.network_propagation/

@@ -36,8 +36,8 @@ This function requires the usage of two helper functions:
 
 ---
 ##### Additional notes about this function:
- - We first separate the molecular network into each connected component and then perform network propagation for each connected component and concatenate the resulting kernel matrices along the diagonal for each subgraph.
+ - We first separate the molecular network into each connected component and then perform network propagation for each connected component and concatenate the resulting propagated matrices along the diagonal for each subgraph.
 
 [normalize_network_fxn_doc]: https://github.com/huangger/pyNBS/wiki/pyNBS.network_propagation.normalize_network
 
-[//]: # (Special Note: to render the equations, use the following site https://www.url-encode-decode.com/ to create the equation image link suffix as seen above. You may need to replace '+' symbols with the space code '&20')
+[//]: # (Special Note: to render the equations, use the following site https://www.url-encode-decode.com/ to create the equation image link suffix as seen above. You may need to replace '+' symbols with the space code '%20')

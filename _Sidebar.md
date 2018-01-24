@@ -1,4 +1,7 @@
 # [Home](https://github.com/huangger/pyNBS/wiki)
+# [Running pyNBS]
+# [pyNBS Algorithm]
+# [Supplemental Results]
 ## pyNBS Modules
 + [consensus_clustering](https://github.com/huangger/pyNBS/wiki/consensus_clustering)
 + [data_import_tools](https://github.com/huangger/pyNBS/wiki/data_import_tools)

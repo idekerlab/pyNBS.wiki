@@ -1,4 +1,3 @@
-# The pyNBS Algorithm
 The following list is a step-by-step list of the key steps in the NBS algorithm. For additional details of each step, please refer to the function description of the linked module page. These steps closely reflect the individual steps described in the Jupyter Notebook walkthroughs of pyNBS.
 
 ### 1. Loading pyNBS required files

@@ -1,37 +1,43 @@
-This function performs the random-walk based network propagation of a binary somatic mutation profiles over a given molecular network. It is generally used in two ways:
+This function performs the random-walk based network propagation of a binary somatic mutation profiles over a given molecular network. We implement the closed form formulation of this propagation model as described by [Leiserson et al 2015](https://www.nature.com/articles/ng.3168):  
 
-#### 1. Performing a single instance of random-walk network propagation:
+![eqn](http://latex.codecogs.com/svg.latex?%24F_t%3D%281-%5Calpha%29%20F_0%5Ctimes%28I-%5Calpha%20A_%7Bnorm%7D%29%5E%7B-1%7D%24)
 
-#### 2. Computing a "kernel" for speeding up multiple propagation operations over the same network:
+F<sub>t</sub> is the final resulting network propagated somatic mutation profiles. F<sub>0</sub> is the binary mutation matrix. A<sub>norm</sub> is the normalized adjacency matrix of the molecular network (see [```normalize_network```](https://github.com/huangger/pyNBS/wiki/pyNBS.network_propagation.normalize_network) to see how it is calculated). &alpha; is the network propagation constant, which describes how much mutation information should be spread over the network. The default value for &alpha; is 0.7 as suggested by Hofree et al, but results may vary if &alpha; is changed dramatically, but Hofree et al also suggest that &alpha; values between 0.5-0.8 produce relatively robust results. Additional analysis on &alpha; can be found in this [supplementary notebook]().
 
-This function requires the usage of two helper functions:
+#### This function is can be used in two ways:
 
+#### 1. Computing a "kernel" for speeding up multiple propagation operations over the same network:
+Due to the multiple subsampling and propagation steps used in pyNBS, we have found that the algorithm can be significantly sped up for large numbers of subsampling and propagation iterations if a gene-by-gene matrix describing the influence of each gene on every other gene in the network by the random-walk propagation operation is pre-computed. We refer to this matrix as the "network propagation kernel". In order to compute this kernel, we essentially propagate the all genes in the molecular network independently of one another. The "kernel" formulation substitutes the F<sub>0</sub> with an identity matrix with the same dimensions as the adjacency matrix. The resulting "kernel" matrix is used in the [```network_kernel_propagation```][normalize_network_fxn_doc] function.
+
+#### 2. Performing a single instance of random-walk network propagation:
+This is the usage for the function if performing network propagation as a standalone function. If no network kernel is pre-computed or the user is only interested in performing network propagation for patient profiles only a handful of times, the user simply needs to pass a binary patients-by-genes matrix into the function alongside the network. 
   
-**Steps to construct knnGlap:**
-1. Construct the network influence matrix as described by [Vandin et al. 2011](http://online.liebertpub.com/doi/abs/10.1089/cmb.2010.0265)
-   1. Construct laplacian matrix of the molecular network.  
-   2. Adjust diagonal of the laplacian matrix by small gamma factor (default _gamma=0.01_)  
-   3. Calculate the inverse of the diagonal-adjusted graph laplacian from (ii) to get the network influence matrix
-   * Note: _This step is significantly faster and gives similar results as the original method used previously in Hofree's NBS v0.2.0, which calculated the pseudoinverse of each network component._
-2. Construct KNN graph by conneting each node to its k nearest neighbors by influence score (default _k=11_)
-3. Calculate graph laplacian of this new KNN graph and return it as knnGlap
+This function requires the usage of two helper functions:
+ * [```fast_random_walk```](https://github.com/huangger/pyNBS/wiki/pyNBS.network_propagation.fast_random_walk)
+ * [```normalize_network```][normalize_network_fxn_doc]
 
 ---
   #### Function Call:
-  **```network_inf_KNN_glap(```**_```network, gamma=0.01, kn=11, verbose=True, **save_args```_**```)```**
+  **```network_propagation(```**_```network, binary_matrix, alpha=0.7, symmetric_norm=False, verbose=True, **save_args```_**```)```**
 
   #### Parameters:  
    * **network** (required, _Networkx.Graph_): Networkx object loaded from network file.   
-   * **gamma** (optional, _float_, _default=0.01_): Constant value to add to the diagonal of molecular network  graph laplacian to calculate influence matrix for regularization network construction (Vandin 2011)
-   * **kn** (optional, _int_, _default=11_): Number of nearest neighbors to add to the regularization network during construction.
-   * **verbose** (optional, _bool_, _default=False_): Verbosity flag for reporting on patient similarity network construction steps.
+   * **binary_matrix** (required, _pandas.DataFrame_): Binary somatic matrix loaded from file. May also be an identity matrix if attempting to construct network propagation kernel.
+   * **alpha** (optional, _float_, _default=0.7_): Propagation constant to use in the propagation of mutations over molecular network. Range is 0.0-1.0 exclusive. See above for more details.
+   * **symmetric_norm** (optional, _bool_, _default=False_): Parameter for determining whether or not to perform a symmetric degree normalization on the adjacency matrix (see [```normalize_network```][normalize_network_fxn_doc] for additional details)
+   * **verbose** (optional, _bool_, _default=False_): Verbosity flag for reporting on function progress.
    * **\*\*save_args** (optional, _dict_, _default=None_): Dictionary of strings for saving results.
-     * ```save_args['outdir']```: A string containing the directory path of which to save the resulting graph laplacian of this function. If this parameter is given within **save_args, the function will automatically write the graph laplacian as a .csv to this location.
-     * ```save_args['job_name']```: A string containing a file prefix for the graph laplacian saved in ```save_args['outdir']```. Otherwise the file name will default to ```knnGlap.csv```
+     * ```save_args['outdir']```: A string containing the directory path of which to save the resulting propagated profiles (or network kernel). If this parameter is given within **save_args, the function will automatically write the graph laplacian as a .csv to this location.
+     * ```save_args['job_name']```: A string containing a file prefix for the propagated profiles saved in ```save_args['outdir']```. Otherwise the base file name will default to ```prop.csv```
+     * ```save_args['iteration_label']```: A string containing a file indicator for the propagated profiles saved in ```save_args['outdir']``` to keep track of which pyNBS iteration this propagation profile corresponds to. Otherwise all propagated profile matrices may be saved with the same name. Can pass the name 'kernel' as well to this function to indicate that the function is saving a network kernel instead of propagated profiles.
 
   #### Returns:
-   * **knnGlap** (_pandas.DataFrame_): The graph laplacian of the constructed KNN network to be used for regularizing netNMF.
+   * **prop_data_df** (_pandas.DataFrame_): The network-smoothed somatic mutation profiles.
 
 ---
 ##### Additional notes about this function:
-This step is technically optional. No regularization network laplacian has to be constructed if the user would like to run the NMF step without a network regularizer. The user simply has to pass ```None``` into the optional parameter ```regNet_glap``` or remove the optional parameter in the ```pyNBS_single()``` or the ```mixed_netNMF()``` function call. This will cause pyNBS to run a non-network regularized NMF procedure. However, given the implementation of the multiplicative update steps, the results may not be exactly the same as some other NMF implementations (e.g. from scikit-learn).
+ - We first separate the molecular network into each connected component and then perform network propagation for each connected component and concatenate the resulting kernel matrices along the diagonal for each subgraph.
+
+[normalize_network_fxn_doc]: https://github.com/huangger/pyNBS/wiki/pyNBS.network_propagation.normalize_network
+
+[//]: # (Special Note: to render the equations, use the following site https://www.url-encode-decode.com/ to create the equation image link suffix as seen above. You may need to replace '+' symbols with the space code '&20')

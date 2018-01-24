@@ -3,4 +3,4 @@
 ## Functions in this module
 This module contains the following function:
 
-+ [**```pyNBS_single```**](https://github.com/huangger/pyNBS/wiki/pyNBS.pyNBS_single.pyNBS_single): This is a wrapper function for executing a single iteration of the pyNBS algorithm.
++ [**```NBS_single```**](https://github.com/huangger/pyNBS/wiki/pyNBS.pyNBS_single.NBS_single): This is a wrapper function for executing a single iteration of the pyNBS algorithm.

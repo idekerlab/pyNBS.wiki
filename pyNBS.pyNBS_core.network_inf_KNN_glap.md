@@ -10,9 +10,6 @@ This function constructs the k-nearest neighbor regularization network graph lap
 3. Calculate graph laplacian of this new KNN graph and return it as knnGlap
 
 ---
-* Fabio Vandin, Eli Upfal, and Benjamin J. Raphael. Journal of Computational Biology. March 2011, 18(3): 507-522. https://doi.org/10.1089/cmb.2010.0265
-
----
   #### Function Call:
   **```network_inf_KNN_glap(```**_```network, gamma=0.01, kn=11, verbose=True, **save_args```_**```)```**
   ##### Parameters:  

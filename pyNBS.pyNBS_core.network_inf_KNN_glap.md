@@ -12,6 +12,7 @@ This function constructs the k-nearest neighbor regularization network graph lap
 ---
   #### Function Call:
   **```network_inf_KNN_glap(```**_```network, gamma=0.01, kn=11, verbose=True, **save_args```_**```)```**
+
   ##### Parameters:  
    * **network** (required, _Networkx.Graph_): Networkx object loaded from network file.   
    * **gamma** (optional, _float_, _default=0.01_): Constant value to add to the diagonal of molecular network  graph laplacian to calculate influence matrix for regularization network construction (Vandin 2011)

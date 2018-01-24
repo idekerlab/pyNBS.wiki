@@ -1,7 +1,10 @@
 ## [Home](https://github.com/huangger/pyNBS/wiki)
 ## [Running pyNBS]
++ Installation
++ [Command Line](https://github.com/huangger/pyNBS/wiki/pyNBS-Command-Line-Manual) 
++ Jupyter Notebook
 ## [pyNBS Algorithm](https://github.com/huangger/pyNBS/wiki/The-pyNBS-Algorithm)
-## [Supplemental Results]
+## [pyNBS Supplement](https://github.com/huangger/pyNBS/wiki/Supplemental-Information-and-Analysis)
 ## pyNBS Modules
 + [consensus_clustering](https://github.com/huangger/pyNBS/wiki/consensus_clustering)
 + [data_import_tools](https://github.com/huangger/pyNBS/wiki/data_import_tools)
@@ -11,5 +14,4 @@
 + [pyNBS_single](https://github.com/huangger/pyNBS/wiki/pyNBS_single)
 + [pyNBS_plotting](https://github.com/huangger/pyNBS/wiki/pyNBS_plotting)
 
-## [pyNBS Command Line Manual](https://github.com/huangger/pyNBS/wiki/pyNBS-Command-Line-Manual) 
 

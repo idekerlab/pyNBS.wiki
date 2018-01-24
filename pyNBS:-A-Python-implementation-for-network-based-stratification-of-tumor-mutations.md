@@ -1,4 +1,3 @@
-# pyNBS: A Python implementation for network-based stratification of tumor mutations
 Welcome to the documentation homepage for pyNBS. This wiki will explain in detail all of the modules and functions available in pyNBS as well as describe how to execute the pyNBS code from the command line. pyNBS walkthroughs using Jupyter notebooks can be found in the ```Examples/``` folder in the repository.
 
 ## pyNBS Overview

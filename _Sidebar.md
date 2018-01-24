@@ -1,4 +1,4 @@
-## [Home](https://github.com/huangger/pyNBS/wiki/pyNBS:-A-Python-implementation-for-network-based-stratification-of-tumor-mutations)
+## [Home](https://github.com/huangger/pyNBS/wiki/)
 ## Running pyNBS
 + [Installation](https://github.com/huangger/pyNBS/wiki/Installing-pyNBS)
 + [Command Line](https://github.com/huangger/pyNBS/wiki/pyNBS-Command-Line-Manual) 

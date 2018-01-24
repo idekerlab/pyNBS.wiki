@@ -1,11 +1,11 @@
 This function constructs the k-nearest neighbor regularization network graph laplacian. The graph laplacian of this KNN network ```knnGlap``` is used as the regularizer later in the netNMF step. The function constructs the ```knnGlap``` with the following steps:  
   
 **Steps to construct knnGlap:**
-1. Construct the network influence matrix as described by Vandin et al 2011*  
+1. Construct the network influence matrix as described by [Vandin et al. 2011](http://online.liebertpub.com/doi/abs/10.1089/cmb.2010.0265)
    1. Construct laplacian matrix of the molecular network.  
    2. Adjust diagonal of the laplacian matrix by small gamma factor (default 0.01)  
    3. Calculate the inverse of the diagonal-adjusted graph laplacian from (ii) to get the network influence matrix
-   * Note: _This method is significantly faster and gives similar results as the original method used previously in Hofree's NBS v0.2.0, which calculated the pseudoinverse of each network component._
+   * Note: _This step is significantly faster and gives similar results as the original method used previously in Hofree's NBS v0.2.0, which calculated the pseudoinverse of each network component._
 2. Construct KNN graph by conneting each node to its k nearest neighbors by influence score (default k is 11)
 3. Calculate graph laplacian of this new KNN graph and return it as knnGlap
 

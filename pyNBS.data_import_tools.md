@@ -2,7 +2,7 @@
 ## Functions in this module
 This module contains the following functions (bolded functions are key pyNBS functions):
 
-+ [```degree_shuffNet```](https://github.com/huangger/pyNBS/wiki/pyNBS.data_import_tools.degree_shuffNet): This function can be called from [```load_network_file```](https://github.com/huangger/pyNBS/wiki/pyNBS.data_import_tools.load_network_file) to perform a degree-preserved shuffling of the network that is to be loaded. All node degrees will be preserved, but nodes will be randomly connected to other nodes in the network, instead of as defined by the network file.
++ [```degree_shuffNet```](https://github.com/huangger/pyNBS/wiki/pyNBS.data_import_tools.degree_shuffNet): This function can be called from [**```load_network_file```**](https://github.com/huangger/pyNBS/wiki/pyNBS.data_import_tools.load_network_file) to perform a degree-preserved shuffling of the network that is to be loaded. All node degrees will be preserved, but nodes will be randomly connected to other nodes in the network, instead of as defined by the network file.
 
 + [```filter_weighted_network```](https://github.com/huangger/pyNBS/wiki/pyNBS.data_import_tools.filter_weighted_network): This function filters a 3 (or more)-column [network text file](https://github.com/huangger/pyNBS/wiki/Molecular-Network-File-Format) where each additional column beyond the 2 required is a numeric edge attribute. This function will create a new binary edge list from all edges in the network file that are larger than a specific quantile.
 

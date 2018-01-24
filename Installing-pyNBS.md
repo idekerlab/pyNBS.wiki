@@ -1,0 +1,1 @@
+This page will basically be a FAQ on getting the dependencies needed to run pyNBS

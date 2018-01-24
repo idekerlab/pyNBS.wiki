@@ -2,7 +2,7 @@
 ## [Running pyNBS]
 + Installation
 + [Command Line](https://github.com/huangger/pyNBS/wiki/pyNBS-Command-Line-Manual) 
-+ Jupyter Notebook
++ [Jupyter Notebook](https://github.com/huangger/pyNBS/wiki/pyNBS-Jupyter-Notebook-Examples)
 ## [pyNBS Algorithm](https://github.com/huangger/pyNBS/wiki/The-pyNBS-Algorithm)
 ## [pyNBS Supplement](https://github.com/huangger/pyNBS/wiki/Supplemental-Information-and-Analysis)
 ## pyNBS Modules

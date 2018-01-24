@@ -1,6 +1,6 @@
 ## [Home](https://github.com/huangger/pyNBS/wiki)
 ## Running pyNBS
-+ [Installation](https://github.com/huangger/pyNBS/wiki/Installation)
++ [Installation](https://github.com/huangger/pyNBS/wiki/Installing-pyNBS)
 + [Command Line](https://github.com/huangger/pyNBS/wiki/pyNBS-Command-Line-Manual) 
 + [Jupyter Notebook](https://github.com/huangger/pyNBS/wiki/pyNBS-Jupyter-Notebook-Examples)
 ## [pyNBS Algorithm](https://github.com/huangger/pyNBS/wiki/The-pyNBS-Algorithm)

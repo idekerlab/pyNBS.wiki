@@ -1,4 +1,4 @@
-```pyNBS_core``` is a module that contains functions for executing many of the key internal steps used in the pyNBS algorithm. This module is wrapped by the [```pyNBS_single```](https://github.com/huangger/pyNBS/wiki/pyNBS.pyNBS_single.pyNBS_single) function.
+```pyNBS_core``` is a module that contains functions for executing many of the key internal steps used in the pyNBS algorithm. This module is wrapped by the [```NBS_single```](https://github.com/huangger/pyNBS/wiki/pyNBS.pyNBS_single.NBS_single) function.
 
 ## Functions in this module
 This module contains the following functions (bolded functions are key pyNBS functions):

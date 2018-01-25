@@ -32,7 +32,7 @@ This function requires the usage of two helper functions:
      * ```save_args['iteration_label']```: A string containing a file indicator for the propagated profiles saved in ```save_args['outdir']``` to keep track of which pyNBS iteration this propagation profile corresponds to. Otherwise all propagated profile matrices may be saved with the same name. Can pass the name 'kernel' as well to this function to indicate that the function is saving a network kernel instead of propagated profiles.
 
   #### Returns:
-   * **prop_data_df** (_pandas.DataFrame_): The network-smoothed somatic mutation profiles.
+   * **prop_data_df** (_pandas.DataFrame_): The network-smoothed somatic mutation profiles. The rows will be patients/samples and the columns will be the genes in the network.
 
 ---
 ##### Additional notes about this function:

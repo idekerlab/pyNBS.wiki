@@ -8,7 +8,7 @@ Here, X is the data to be factorized (in this case a genes-by-patients matrix, t
 
 This function initializes two random H and W matrices and then mixes two types of techniques to update the factor matrices: To update the basis (gene-by-k) factor matrix, the function uses a multiplicative update rule (as described by [Cai et al][Cai et al paper]) using the formula described below:
 
-Then, the function uses a non-negative least squares approach to update the patient cluster (patients-by-k) factor matrix (also referred to as the H matrix throughout the wiki). The original Matlab code used a custom implementation of this function developed by [Li and Agnom][Li Agnom paper], but we use the [scipy implementation of the non-negative least squares algorithm][https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.nnls.html#scipy.optimize.nnls].
+Then, the function uses a non-negative least squares approach to update the patient cluster (patients-by-k) factor matrix (also referred to as the H matrix throughout the wiki). The original Matlab code used a custom implementation of this function developed by [Li and Agnom][Li Agnom paper], but we use the [scipy implementation of the non-negative least squares algorithm](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.nnls.html#scipy.optimize.nnls).
 
 
 [Cai et al paper]: http://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=4781101

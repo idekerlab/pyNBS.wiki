@@ -5,7 +5,7 @@ This function performs the consensus clustering step in the pyNBS algorithm.
   **```consensus_hclust_hard(```**_```Hlist, k=3, hclust_linkage_method='average', hclust_linkage_metric='euclidian', verbose=True, **save_args```_**```)```**
 
   #### Parameters:  
-   * **Hlist** (required, _list_): A list of "H matrices" produced from [NBS_single](https://github.com/huangger/pyNBS/wiki/pyNBS.pyNBS_single.NBS_single) function. Each "H matrix" is a Pandas DataFrame of size p by k, where p is the number of patients and k is the number of clusters. 
+   * **Hlist** (required, _list_): A list of "H matrices" produced from [```NBS_single```](https://github.com/huangger/pyNBS/wiki/pyNBS.pyNBS_single.NBS_single) function. Each "H matrix" is a Pandas DataFrame of size p by k, where p is the number of patients and k is the number of clusters. 
    * **k** (optional, _int_, _default=3_): Number of components to decompose patient mutation data into.
    * **hclust_linkage_method** (optional, _str_, default='average'): The linkage algorithm to use.
    * **hclust_linkage_metric** (optional, _str_, default='euclidian'): The distance metric to use.

@@ -2,24 +2,42 @@ This is the primary function that wraps a single iteration of the core steps of 
 
 1. Subsample binary somatic mutation data (see the [```subsample_sm_mat```](https://github.com/huangger/pyNBS/wiki/pyNBS.pyNBS_core.subsample_sm_mat) function for more details).
 2. Propagate binary somatic mutation data over the given molecular network (see the [```network_propagation```](https://github.com/huangger/pyNBS/wiki/pyNBS.network_propagation.network_propagation) or [```network_kernel_propagation```](https://github.com/huangger/pyNBS/wiki/pyNBS.network_propagation.network_kernel_propagation) function for more details).
-3. Quantile normalize the network-smoothed data (see the [```qnorm```](https://github.com/huangger/pyNBS/wiki/pyNBS.pyNBS_core.qnorm) function for more details).
-4. Perform network-regularized non-negative matrix factorization (netNMF) (see the [```netNMF```](https://github.com/huangger/pyNBS/wiki/pyNBS.pyNBS_core.mixed_netNMF) function for more details).
+3. Quantile normalize the network-smoothed data (see the [```qnorm```][qnorm_fxn_doc] function for more details).
+4. Perform network-regularized non-negative matrix factorization (netNMF) (see the [```netNMF```][netNMF_fxn_doc] function for more details).
+
+However, this function is written to be intentionally flexible such that there are ways for the user to avoid this function from executing any of the specific steps above. 
 
 ---
   #### Function Call:
   **```NBS_single(```**_```sm_mat, regNet_glap, propNet=None, propNet_kernel=None, 
-    prop_data=True, qnorm_data=True, k=3, verbose=False, **kwargs```_**```)```**
+    qnorm_data=True, k=3, verbose=False, **kwargs```_**```)```**
 
   #### Parameters:  
-   * **network** (required, _Networkx.Graph_): Networkx object loaded from network file.   
-   * **binary_matrix** (required, _pandas.DataFrame_): Binary somatic matrix loaded from file. May also be an identity matrix if attempting to construct network propagation kernel.
-   * **alpha** (optional, _float_, _default=0.7_): Propagation constant to use in the propagation of mutations over molecular network. Range is 0.0-1.0 exclusive. See above for more details.
-   * **symmetric_norm** (optional, _bool_, _default=False_): Parameter for determining whether or not to perform a symmetric degree normalization on the adjacency matrix (see [```normalize_network```][normalize_network_fxn_doc] for additional details)
-   * **verbose** (optional, _bool_, _default=False_): Verbosity flag for reporting on function progress.
-   * **\*\*save_args** (optional, _dict_, _default=None_): Dictionary of strings for saving results.
-     * ```save_args['outdir']```: A string containing the directory path of which to save the resulting propagated profiles (or network kernel). If this parameter is given within **save_args, the function will automatically write the graph laplacian as a .csv to this location.
-     * ```save_args['job_name']```: A string containing a file prefix for the propagated profiles saved in ```save_args['outdir']```. Otherwise the base file name will default to ```prop.csv```
-     * ```save_args['iteration_label']```: A string containing a file indicator for the propagated profiles saved in ```save_args['outdir']``` to keep track of which pyNBS iteration this propagation profile corresponds to. Otherwise all propagated profile matrices may be saved with the same name. Can pass the name 'kernel' as well to this function to indicate that the function is saving a network kernel instead of propagated profiles.
+   * **sm_mat** (required, _pandas.DataFrame_): Binary somatic matrix loaded from file. This is a matrix of the binary somatic mutation profiles of the cohort to perform pyNBS on.
+   * **regNet_glap** (required, _pandas.DataFrame_): Graph laplacian of KNN influence network constructed by the [```network_inf_KNN_glap```](https://github.com/huangger/pyNBS/wiki/pyNBS.pyNBS_core.network_inf_KNN_glap) function. This is the regularization matrix for the [```netNMF```][netNMF_fxn_doc] step.
+   * **propNet** (optional, _Networkx.Graph_, _default=None_): NetworkX object loaded from network file. If no network is given, then the subsampled somatic mutation data will not be restricted to any network gene space, nor will the ```sm_mat``` data be propagated over any network.
+   * **propNet_kernel** (optional, _pandas.DataFrame_, _default=None_): This is the output of the [```network_propagation```][network_propagation_fxn_doc] function when using it to construct the "network propagation kernel" described in the documentation. If no ```propNet_kernel``` is given, this function will propagate the ```sm_mat``` data using the native [```network_propagation```][network_propagation_fxn_doc] function. However, if ```propNet_kernel``` is pre-computed and passed to this function, a significant speed up in the network propagation step can be had, especially if this function is called multiple times. Giving ```propNet_kernel``` will call the [```network_kernel_propagation```][network_kernel_propagation_fxn_doc] function.
+   * **k** (optional, _int_, _default=3_): Number of components to decompose patient mutation data into (during the [```netNMF```][netNMF_fxn_doc] step. This is also the same as the number of clusters of patients to separate data into.
+
+   * **\*\*kwargs** (optional, _dict_, _default=None_): Dictionary of parameters to control functions being called by this function. Many of these parameters are the same as those described in the [parameters file page](https://github.com/huangger/pyNBS/wiki/Parameters-File-Format) and in the documentation of the associated function the kwarg parameter is used in. _All keys and values in the dictionary are expected to be strings, but may be cast to other data types, see descriptions for specific  kwarg details._
+     * ```kwargs['alpha']```: _This parameter is only used if a ```propNet``` is given and no ```propNet_kernel``` is given to the function._ The propagation constant to use in the propagation of mutations over molecular network. Range is 0.0-1.0 exclusive and the value must be able to be converted to a Python float. The default value of this parameter is ```0.7```. See [```network_propagation```][network_propagation_fxn_doc]  for more details.
+     * ```kwargs['gene_subsample_p']```: Proportion of columns (mutated genes) in ```sm_mat``` to subsample when performing [```sm_mat_subsample```][subsample_fxn_doc]. Range is 0.0-1.0 inclusive and the value must be able to be converted to a Python float. The default value of this parameter is ```0.8```. See [```sm_mat_subsample```][subsample_fxn_doc]  for more details.
+     * ```kwargs['iteration_label']```: A string containing a file indicator for the files saved in ```kwargs['outdir']``` to keep track of which pyNBS iteration this propagation profile corresponds to. Otherwise all files will be saved with the same base name (see ```kwargs['job_name']```).
+     * ```kwargs['job_name']```: A string containing a file prefix for the H matrix and propagated profiles (if specified by ```kwargs['save_prop']```) saved in ```kwargs['outdir']```. Otherwise the base file name will default to ```H.csv``` (or ```prop.csv``` for propagated profiles)
+     * ```kwargs['min_muts']```: Minimum number of mutations required in each subsampled ```sm_mat``` row from [```sm_mat_subsample```][subsample_fxn_doc] to be included in final subsampled data matrix. The value cannot be less than 0 and can be as large as the user wants. There is no maximum number of mutations to be set currently, but if the number is too large, [```sm_mat_subsample```][subsample_fxn_doc] may return an empty result. The value value must be able to be converted to a Python int and the default value of this parameter is ```10```. See [```sm_mat_subsample```][subsample_fxn_doc] for more details.
+     * ```kwargs['outdir']```: A string containing the directory path of which to save the resulting H matrix of this function. If this parameter is given within **kwargs, the function will automatically write the output H matrix of this function as a .csv to this location. Also defines the save location of propagated profiles to save if specified by ```kwargs['save_prop']```.
+     * ```kwargs['pats_subsample_p']```: Proportion of rows (patients/samples) in ```sm_mat``` to subsample when performing [```sm_mat_subsample```][subsample_fxn_doc]. Range is 0.0-1.0 inclusive and the value must be able to be converted to a Python float. The default value of this parameter is ```0.8```. See [```sm_mat_subsample```][subsample_fxn_doc]  for more details.
+     * ```kwargs['qnorm_data']```: Parameter for determining whether or not to perform quantile normalization on the network-smoothed data. The default value for this is ```'True'```. Any other value will prevent quantile normalization. See the [```qnorm```][qnorm_fxn_doc] function for more details.
+     * ```kwargs['save_prop']```: _This parameter is only used if a ```propNet``` is given (so this function will now call a network propagation function._ Parameter for determining whether or not to save the propagation result constructed by this function. Passes ```**kwargs``` to the the appropriate network propagation function called and those functions will receive ```**kwargs``` as their ```**save_args``` parameters. ```**save_args``` parameters here are the same as ```kwargs['outdir']```, ```kwargs['job_name']```, and ```kwargs['iteration_label']``` described here.
+     * ```kwargs['symmetric_norm']```: _This parameter is only used if a ```propNet``` is given and no ```propNet_kernel``` is given to the function._ Parameter for determining whether or not to perform a symmetric degree normalization on the adjacency matrix during propagation. The default value for this is ```'False'```. Passing ```'True'``` for this parameter will perform symmetric normalization on the molecular network for propagation. See [```normalize_network```][normalize_network_fxn_doc] for additional details.
+
 
   #### Returns:
    * **prop_data_df** (_pandas.DataFrame_): The network-smoothed somatic mutation profiles.
+
+[netNMF_fxn_doc]: https://github.com/huangger/pyNBS/wiki/pyNBS.pyNBS_core.mixed_netNMF
+[network_propagation_fxn_doc]: https://github.com/huangger/pyNBS/wiki/pyNBS.network_propagation.network_propagation
+[network_kernel_propagation_fxn_doc]: https://github.com/huangger/pyNBS/wiki/pyNBS.network_propagation.network_kernel_propagation
+[normalize_network_fxn_doc]: https://github.com/huangger/pyNBS/wiki/pyNBS.network_propagation.normalize_network
+[qnorm_fxn_doc]: https://github.com/huangger/pyNBS/wiki/pyNBS.pyNBS_core.qnorm
+[subsample_fxn_doc]: https://github.com/huangger/pyNBS/wiki/pyNBS.pyNBS_core.subsample_sm_mat

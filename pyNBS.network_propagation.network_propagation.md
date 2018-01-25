@@ -27,7 +27,7 @@ This function requires the usage of two helper functions:
    * **symmetric_norm** (optional, _bool_, _default=False_): Parameter for determining whether or not to perform a symmetric degree normalization on the adjacency matrix (see [```normalize_network```][normalize_network_fxn_doc] for additional details)
    * **verbose** (optional, _bool_, _default=False_): Verbosity flag for reporting on function progress.
    * **\*\*save_args** (optional, _dict_, _default=None_): Dictionary of strings for saving results.
-     * ```save_args['outdir']```: A string containing the directory path of which to save the resulting propagated profiles (or network kernel). If this parameter is given within **save_args, the function will automatically write the graph laplacian as a .csv to this location.
+     * ```save_args['outdir']```: A string containing the directory path of which to save the resulting propagated profiles (or network kernel). If this parameter is given within **save_args, the function will automatically write the propagated profiles (or network kernel) as a .csv to this location.
      * ```save_args['job_name']```: A string containing a file prefix for the propagated profiles saved in ```save_args['outdir']```. Otherwise the base file name will default to ```prop.csv```
      * ```save_args['iteration_label']```: A string containing a file indicator for the propagated profiles saved in ```save_args['outdir']``` to keep track of which pyNBS iteration this propagation profile corresponds to. Otherwise all propagated profile matrices may be saved with the same name. Can pass the name 'kernel' as well to this function to indicate that the function is saving a network kernel instead of propagated profiles.
 

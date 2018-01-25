@@ -1,4 +1,4 @@
-
+This function loads network from file as unweighted network. If a weighted network is provided, it will only read edges as first two columns, all other columns will be ignored.
 
 ---
   #### Function Call:

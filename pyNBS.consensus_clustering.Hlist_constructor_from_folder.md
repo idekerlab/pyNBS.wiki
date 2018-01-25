@@ -12,4 +12,4 @@ This function construct a valid "Hlist" from a folder containing multiple H matr
    
      
   #### Returns:
-   * **Hlist** (_list_): A list of "H matrices" that can be further used by [```consensus_hclust_hard```](https://github.com/huangger/pyNBS/wiki/pyNBS.consensus_clustering.consensus_hclust_hard) function. __Hlist__ should be the same as that produced from [```mixed_NMF```] function. Each "H matrix" is a Pandas DataFrame of size p by k, where p is the number of patients and k is the number of clusters.
+   * **Hlist** (_list_): A list of "H matrices" that can be further used by [```consensus_hclust_hard```](https://github.com/huangger/pyNBS/wiki/pyNBS.consensus_clustering.consensus_hclust_hard) function. __Hlist__ should be the same as that produced from [```mixed_netNMF```](https://github.com/huangger/pyNBS/wiki/pyNBS.pyNBS_core.mixed_netNMF) function. Each "H matrix" is a Pandas DataFrame of size p by k, where p is the number of patients and k is the number of clusters.

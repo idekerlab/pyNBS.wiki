@@ -1,4 +1,4 @@
-This is a helper function that performs row-wise quantile normalization on a data matrix. The code for this function was adapted from this [GitHub code](https://github.com/ShawnLYU/Quantile_Normalize/blob/master/quantile_norm.py) which uses an implementation described originally [here](https://en.wikipedia.org/wiki/Quantile_normalization). This step typically follows the network propagation step in the NBS algorithm. The general steps performed by this quantile normalization function is as follows:
+This is a helper function that performs row-wise quantile normalization on a data matrix. The code for this function was adapted from this [GitHub code](https://github.com/ShawnLYU/Quantile_Normalize/blob/master/quantile_norm.py) which implements the method described [here](https://en.wikipedia.org/wiki/Quantile_normalization). This step typically follows the network propagation step in the NBS algorithm. The general steps performed by this quantile normalization function is as follows:
 
 **Steps to construct quantile normalized data:**
 1. Rank each gene's value (columns) for each patient (rows).

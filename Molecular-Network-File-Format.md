@@ -15,3 +15,5 @@ A1BG	GRB2
 A1BG	PIK3CA
 A1BG	PIK3R1
 ```
+
+All Molecular network file used in our examples can be found [here](https://github.com/huangger/pyNBS/tree/master/Examples/Example_Data/Network_Files).

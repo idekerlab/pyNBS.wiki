@@ -1,30 +1,25 @@
 This function performs subsampling of the rows and columns of the binary somatic mutation data. The subsampling procedure has the following steps:
   
 **Steps to construct subsampled ```sm_mat```:**
-1. Subsample rows (samples/tumors) and columns (network genes) of the binary somatic mutation matrix. Default is 80% of each axis. These subsampling proportions can be changed with the ```pats_subsample_p``` and ```gene_subsample_p``` value in the parameter file/dictionary.
-   * Note: _This step is significantly faster and gives similar results as the original method used previously in Hofree's NBS v0.2.0, which calculated the pseudoinverse of each network component._
-2. Construct KNN graph by conneting each node to its k nearest neighbors by influence score (default _k=11_)
-3. Calculate graph laplacian of this new KNN graph and return it as knnGlap
+1. Subsample rows (samples/tumors) and columns (network genes) of the binary somatic mutation matrix. The default is 80% of each axis. These subsampling proportions can be changed with the ```pats_subsample_p``` and ```gene_subsample_p``` parameter.
+2. Filter all rows with less than the minimum number of mutations. Default is 10 mutations. This can be changed with the ```min_muts``` parameter.
+3. Reduce binary somatic mutation data matrix to only contain columns of genes found in the network. If no network is given, this step is skipped.
 
 ---
   #### Function Call:
-  **```network_inf_KNN_glap(```**_```network, gamma=0.01, kn=11, verbose=True, **save_args```_**```)```**
+  **```subsample_sm_mat(```**_```sm_mat, propNet=None, pats_subsample_p=0.8, gene_subsample_p=0.8, min_muts=10```_**```)```**
 
   #### Parameters:  
-   * **network** (required, _Networkx.Graph_): Networkx object loaded from network file.   
-   * **gamma** (optional, _float_, _default=0.01_): Constant value to add to the diagonal of molecular network  graph laplacian to calculate influence matrix for regularization network construction (Vandin 2011)
-   * **kn** (optional, _int_, _default=11_): Number of nearest neighbors to add to the regularization network during construction.
-   * **verbose** (optional, _bool_, _default=False_): Verbosity flag for reporting on patient similarity network construction steps.
-   * **\*\*save_args** (optional, _dict_, _default=None_): Dictionary of strings for saving results.
-     * ```save_args['outdir']```: A string containing the directory path of which to save the resulting graph laplacian of this function. If this parameter is given within **save_args, the function will automatically write the graph laplacian as a .csv to this location.
-     * ```save_args['job_name']```: A string containing a file prefix for the graph laplacian saved in ```save_args['outdir']```. Otherwise the file name will default to ```knnGlap.csv```
+   * **sm_mat** (required, _pandas.DataFrame_): Binary somatic matrix loaded from file. This is a matrix of the binary somatic mutation profiles of the cohort to subsample. Rows are patients/samples and the columns are genes that are mutated in those tumors.
+   * **propNet** (optional, _Networkx.Graph_, _default=None_): NetworkX object loaded from network file. If no network is given, then the subsampled somatic mutation data will not be restricted to any network gene space.
+   * **pats_subsample_p (optional, _float_, _default=0.8_): Proportion of rows (patients/samples) in ```sm_mat``` to subsample when performing subsampling. Range is (0.0-1.0] and the value must be able to be converted to a Python float. Setting this value to ```1``` will simply shuffle the ```sm_mat``` data rows, but not cause any subsampling of the rows.
+   * **gene_subsample_p (optional, _float_, _default=0.8_): Proportion of columns (mutated genes) in ```sm_mat``` to subsample when performing subsampling. Range is (0.0-1.0] and the value must be able to be converted to a Python float. Setting this value to ```1``` will simply shuffle the ```sm_mat``` data columns, but not cause any subsampling of the columns.
 
   #### Returns:
-   * **knnGlap** (_pandas.DataFrame_): The graph laplacian of the constructed KNN network to be used for regularizing netNMF.
+   * **gind_sample_filt** (_pandas.DataFrame_): The subsampled ```sm_mat``` data. The dimensions of ```gind_sample_filt``` depend on the ```pats_subsample_p``` parameter, the ```gene_subsample_p``` parameter, and whether or not a network is passed to ```propNet```.
 
 ---
 ##### Additional notes about this function:
-This step is technically optional. No regularization network laplacian has to be constructed if the user would like to run the NMF step without a network regularizer. The user simply has to pass ```0``` for the parameter ```netNMF_gamma``` into the optional kwargs dictionary [```NBS_single()```][NBS_single_fxn_doc] function, or directly calling the [```mixed_netNMF()```][mixed_netNMF_fxn_doc] function, setting the  ```gamma``` parameter to being 0. This will cause pyNBS to run a network-regularized NMF procedure with ```0``` network penalty. However, an empty gene-by-gene array of all 0's (or any other numerical value) must be passed to the [```NBS_single()```][NBS_single_fxn_doc] and [```mixed_netNMF()```][mixed_netNMF_fxn_doc] functions. Additionally, given the implementation of the multiplicative update steps, the results may not be exactly the same as some other NMF implementations (e.g. from scikit-learn).
+This function is not required to perform the NBS algorithm specifically, but this function is called within the [```NBS_single```][NBS_single_fxn_doc] function. However, when this function is called within the [```NBS_single```][NBS_single_fxn_doc] function,  [```NBS_single```][NBS_single_fxn_doc] will check if this function returns an empty data frame.
 
 [NBS_single_fxn_doc]: https://github.com/huangger/pyNBS/wiki/pyNBS.pyNBS_single.NBS_single
-[mixed_netNMF_fxn_doc]: https://github.com/huangger/pyNBS/wiki/pyNBS.pyNBS_core.mixed_netNMF

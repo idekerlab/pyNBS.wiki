@@ -15,7 +15,7 @@
 ## [pyNBS Supplement](https://github.com/huangger/pyNBS/wiki/Supplemental-Information-and-Analysis)
 ## Appendix
 + [Molecular Network File](https://github.com/huangger/pyNBS/wiki/Molecular-Network-File-Format)
-+ [pyNBS Parameters File](https://github.com/huangger/pyNBS/wiki/Parameters-File-Format)
++ [pyNBS Parameters File](https://github.com/huangger/pyNBS/wiki/pyNBS-Parameters-File)
 + [Patient Survival Data File](https://github.com/huangger/pyNBS/wiki/Patient-Survival-Data-File-Format)
 + [Somatic Mutation Data File](https://github.com/huangger/pyNBS/wiki/Somatic-Mutation-Data-File-Format)
 

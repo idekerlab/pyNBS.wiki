@@ -3,7 +3,7 @@ This function solves the network-regularized non-negative matrix factorization (
 ### Solving Graph- (or Network-) Regularized Non-Negative Matrix Factorization
 The graph-regularized NMF (GNMF) technique was described in detail by [Cai et al.][Cai et al paper]. It is a variation on the traditional NMF factorization, with an additional regularization term that contrains the solution of the matrix factors to a nearest neighbor graph, derived in this case from the molecular network using the [```network_inf_KNN_glap```][knnGlap_fxn_doc] function. The goal of GNMF/netNMF is to minimize the following objective function:
 
-![GNMF](http://latex.codecogs.com/svg.latex?W_%7Bt%2B1%7D%20%3D%20W_t%20%5Ctimes%20%5Cleft%5B%5Cfrac%7BXH%5ET%2B%5Cgamma%20AW%7D%7BWHH%5ET%2B%5Cgamma%20DW%7D%5Cright%5D)
+![GNMF](http://latex.codecogs.com/svg.latex?%5Cunderset%7BW%2CH%7D%7B%5Ctext%7Bmin%7D%7D%20%5C%7CX-WH%5C%7C%5E2%2B%5Cgamma%20Tr%28HLH%5ET%29)
 
 Here, X is the data to be factorized (in this case a genes-by-patients matrix, typically the quantile normalized, network-smoothed somatic mutation data). W and H are the basis and patient cluster (or factor) matrices and have the dimensions of genes-by-k and k-by-patients respectively. L is the graph laplacian of the K-nearest-neighbor network constructed by [```network_inf_KNN_glap```][knnGlap_fxn_doc]. L is then decomposed into A and D, the adjacency matrix of the KNN network, and the diagonalized node degrees of the KNN network (L=D-A). 
 

@@ -13,7 +13,7 @@ This is a helper function that performs row-wise quantile normalization on a dat
    * **data** (required, _pandas.DataFrame_): A patients-by-genes pandas DataFrame that contains either the binary or propagated somatic mutation profiles of patients to be quantile normalized. 
 
   #### Returns:
-   * **qnorm_data** (_pandas.DataFrame_): The quantile normalized patients-by-genes pandas DataFrame.
+   * **qnorm_data** (_pandas.DataFrame_): The quantile normalized patients-by-genes pandas ```data``` DataFrame.
 
 ---
 ##### Additional notes about this function:

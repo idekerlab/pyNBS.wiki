@@ -34,6 +34,8 @@ Then, the function uses a non-negative least squares approach to update the pati
    * **finalResidual** (_float_): The residual reconstruction error of the two factor matrices as compared to the original data at convergence of this function. This is the following L2 norm: ![recon_err](http://latex.codecogs.com/svg.latex?%5C%7C%20X-WH%5C%7C%5E2).
 
 ---
+##### Additional notes about this function:
+This function is a required step in the NBS algorithm. It is also called within the  [```NBS_single```][NBS_single_fxn_doc] function.
 
 [Cai et al paper]: http://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=4781101
 [knnGlap_fxn_doc]: https://github.com/huangger/pyNBS/wiki/pyNBS.pyNBS_core.network_inf_KNN_glap

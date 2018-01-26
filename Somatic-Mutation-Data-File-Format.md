@@ -9,7 +9,7 @@ TCGA-24-1847	A2M
 TCGA-42-2589	A1CF
 ```
 ##### **Matrix Format**
-The matrix binary somatic mutation data format is a binary csv or tsv matrix with rows represent samples/patients and columns represent genes.  The following table is a small excerpt of a matrix somatic mutation data file:  
+The matrix binary somatic mutation data format is a binary csv or tsv matrix with rows represent samples/patients and columns represent genes. The following table is a small excerpt of a matrix somatic mutation data file:  
 
 ||A1CF|A2BP1|A2M|
 |-|-|-|-|
@@ -18,3 +18,6 @@ The matrix binary somatic mutation data format is a binary csv or tsv matrix wit
 |TCGA-23-2647|0|1|0|
 |TCGA-24-1847|0|0|1|
 |TCGA-42-2589|1|0|0|
+
+### Note
+All somatic mutation data used in our examples can be found [here](https://github.com/huangger/pyNBS/tree/master/Examples/Example_Data/Mutation_Files).

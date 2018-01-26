@@ -31,7 +31,7 @@ Then, the function uses a non-negative least squares approach to update the pati
    * **W** (_numpy.ndarray_): The converged (genes-by-k) array of the basis factor matrix from this function.
    * **H** (_numpy.ndarray_): The converged (k-by-patients) array of the basis factor matrix from this function. Multiple instances of this H matrix will be combined together during the consensus clustering step of the algorithm by the [```consensus_hclsut_hard```](https://github.com/huangger/pyNBS/wiki/pyNBS.consensus_clustering.consensus_hclust_hard) function.
    * **numIter** (_int_): The number of update steps performed by this function before until the result converges. 
-   * **finalResidual** (_float_): The residual reconstruction error of the two factor matrices as compared to the original data at convergence of this function. This is the L2 norm of X-WH.
+   * **finalResidual** (_float_): The residual reconstruction error of the two factor matrices as compared to the original data at convergence of this function. This is the L2 norm of ![recon_err](http://latex.codecogs.com/svg.latex?%5C%7C%20X-WH%5C%7C%5E2).
 
 ---
 

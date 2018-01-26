@@ -15,7 +15,7 @@ This function constructs the k-nearest neighbor regularization network graph lap
 
   #### Parameters:  
    * **network** (required, _Networkx.Graph_): Networkx object loaded from network file.   
-   * **gamma** (optional, _float_, _default=0.01_): Constant value to add to the diagonal of molecular network  graph laplacian to calculate influence matrix for regularization network construction (Vandin 2011)
+   * **gamma** (optional, _float_, _default=0.01_): Constant value to add to the diagonal of molecular network  graph laplacian to calculate influence matrix for regularization network construction ([Vandin 2011](http://online.liebertpub.com/doi/abs/10.1089/cmb.2010.0265)).
    * **kn** (optional, _int_, _default=11_): Number of nearest neighbors to add to the regularization network during construction.
    * **verbose** (optional, _bool_, _default=False_): Verbosity flag for reporting on patient similarity network construction steps.
    * **\*\*save_args** (optional, _dict_, _default=None_): Dictionary of strings for saving results.

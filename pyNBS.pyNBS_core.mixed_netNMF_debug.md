@@ -27,8 +27,6 @@ This function is essentially the same function as the [mixed_netNMF][netNMF_fxn_
    * **Hlist** (_list_): A list of of the H patient/sample factor matrix (k-by-patients/samples) at the end of each update step.
    * **timestep** (_list_): A vector of the time (in seconds) elapsed to perform each update step in the function. 
 ---
-##### Additional notes about this function:
-This function is a required step in the NBS algorithm. It is also called within the  [```NBS_single```][NBS_single_fxn_doc] function.
 
 [netNMF_fxn_doc]: https://github.com/huangger/pyNBS/wiki/pyNBS.pyNBS_core.mixed_netNMF
 [knnGlap_fxn_doc]: https://github.com/huangger/pyNBS/wiki/pyNBS.pyNBS_core.network_inf_KNN_glap

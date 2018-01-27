@@ -13,7 +13,7 @@ This is a helper function that constructs a color map for different patient clus
 
 ---
 ##### Additional notes about this function:
-This function currently uses the default 'hls' color palette in Seaborn. Other color mapping functions are currently not implemented.
+This function currently uses the default ```'hls'``` color palette in Seaborn. Other color mapping functions are currently not implemented.
 
 [cc_fxn_doc]: https://github.com/huangger/pyNBS/wiki/pyNBS.consensus_clustering.consensus_hclust_hard
 [plot_cc_map_fxn_doc]: https://github.com/huangger/pyNBS/wiki/pyNBS.pyNBS_plotting.plot_cc_map

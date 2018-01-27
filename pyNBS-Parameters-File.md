@@ -43,16 +43,16 @@ All parameters that can be edited by this file are described below. For addition
 #### K-Nearest Neighbors Network Construction Parameters (Used in network-regularized NMF)
 * **reg_net_gamma** (_float_, _default=0.01_): Constant value to add to the diagonal of molecular network graph laplacian to calculate influence matrix for regularization network construction. This parameter is the ```gamma``` parameter in [```network_inf_KNN_glap```](https://github.com/huangger/pyNBS/wiki/pyNBS.pyNBS_core.network_inf_KNN_glap).
 * **k_nearest_neighbors** (_int_, _default=11_): Number of nearest neighbors to add to the regularization network during construction. This parameter is the ```kn``` parameter in [```network_inf_KNN_glap```](https://github.com/huangger/pyNBS/wiki/pyNBS.pyNBS_core.network_inf_KNN_glap).
-* **save_knn_glap** (_bool_,_default=False_):
+* **save_knn_glap** (_bool_,_default=False_): 
 
 #### Data Subsampling Parameters
-* **pats_subsample_p** (_float_, _default=0.8_): 
-* **gene_subsample_p** (_float_, _default=0.8_): 
-* **min_muts** (_int_, _default=10_): 
+* **pats_subsample_p** (_float_, _default=0.8_): Proportion of rows (patients/samples) in ```sm_mat``` to subsample when performing subsampling. Range is (0.0-1.0] and the value must be able to be converted to a Python float. Setting this value to ```1``` will simply shuffle the ```sm_mat``` data rows, but not cause any subsampling of the rows. This parameter is used in function [```subsample_sm_mat```](https://github.com/huangger/pyNBS/wiki/pyNBS.pyNBS_core.subsample_sm_mat).
+* **gene_subsample_p** (_float_, _default=0.8_): Proportion of columns (mutated genes) in ```sm_mat``` to subsample when performing subsampling. Range is (0.0-1.0] and the value must be able to be converted to a Python float. Setting this value to ```1``` will simply shuffle the ```sm_mat``` data columns, but not cause any subsampling of the columns. This parameter is used in function [```subsample_sm_mat```](https://github.com/huangger/pyNBS/wiki/pyNBS.pyNBS_core.subsample_sm_mat).
+* **min_muts** (_int_, _default=10_): Minimum number of mutation counts for filtering. This parameter is used in function [```subsample_sm_mat```](https://github.com/huangger/pyNBS/wiki/pyNBS.pyNBS_core.subsample_sm_mat).
 
 #### Network Propagation Parameters
 * **prop_data** (_bool_, _default=True_): 
-* **prop_alpha** (_float_, _default=0.7_): 
+* **prop_alpha** (_float_, _default=0.7_): Propagation constant to use in the propagation of mutations over molecular network. Range is 0.0-1.0 exclusive. This parameter is the parameter ```alpha``` in function [```network_propagation```](https://github.com/huangger/pyNBS/wiki/pyNBS.network_propagation.network_propagation) and [```network_kernel_propagation```](https://github.com/huangger/pyNBS/wiki/pyNBS.network_propagation.network_kernel_propagation). 
 * **prop_symmetric_norm** (_bool_, _default=False_): 
 * **save_kernel** (_bool_, _default=False_):
 * **save_prop** (_bool_, _default=False_):

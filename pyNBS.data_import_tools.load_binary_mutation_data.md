@@ -1,4 +1,4 @@
-This function loads binary mutation data from a file. The binary mutation data can be in either ```matrix``` or ```list``` format. See [Somatic Mutation Data File Format][sm_data_file_fmt] for details on mutation data format.
+This function loads binary mutation data from a file. The binary mutation data can be in either ```matrix``` or ```list``` format. See [Somatic Mutation Data File Format][sm_data_file_fmt] for details on mutation data format. The resulting DataFrame constructed by this function will be used throughout the pyNBS algorithm.
 
 ---
   #### Function Call:

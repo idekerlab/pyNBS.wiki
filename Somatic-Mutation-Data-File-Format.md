@@ -21,7 +21,7 @@ The matrix binary somatic mutation data format is a binary csv or tsv matrix wit
 |TCGA-42-2589|1|0|0|
 
 #### Note
- - If the user has a TCGA MAF file downloaded from The Broad Institute's Firehose, the user can use the [`process_TCGA_MAF`][process_TGCA_MAF_doc] file to construct a binary somatic mutation file that is usable by the pyNBS package.
+ - If the user has a TCGA MAF file downloaded from The Broad Institute's Firehose, the user can use the [`process_TCGA_MAF`][process_TGCA_MAF_doc] function to construct a binary somatic mutation file that is usable by the pyNBS package.
  - All somatic mutation data used in our examples can be found [here](https://github.com/huangger/pyNBS/tree/master/Examples/Example_Data/Mutation_Files).
 
 [process_TGCA_MAF_doc]: https://github.com/huangger/pyNBS/wiki/pyNBS.data_import_tools.process_TCGA_MAF

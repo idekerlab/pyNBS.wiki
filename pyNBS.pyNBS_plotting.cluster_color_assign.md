@@ -5,7 +5,7 @@ This is a helper function that constructs a color map for different patient clus
   **```cluster_color_assign(```**_```cluster_assignments, name=None```_**```)```**
 
   #### Parameters:  
-   * **cluster_assignments** (required, _pandas.Series_): A pandas Series with an index of all patients and values as the cluster assignments for each patient. The ```cluster_assign``` output from the [```consensus_hclust_hard```][cc_fxn_doc] function is an appropriate input for this. 
+   * **cluster_assignments** (required, _pandas.Series_): A pandas Series with an index of all patients and values as the cluster assignments for each patient. The ```cluster_assign``` output from the [```consensus_hclust_hard```][cc_fxn_doc] function is an appropriate input for this parameter. 
    * **name** (optional, _str_, _default=None_): This is simply a string identifier for the cluster assignment vector passed in. It will show up as the label for on the associated row or column color bar when the resulting ```cluster_cmap``` is passed to [```plot_cc_map```][plot_cc_map_fxn_doc] 
 
   #### Returns:

@@ -10,6 +10,7 @@ This function loads network from a file as unweighted network. If a weighted net
    * **degree_shuffle**(optional, _bool_, _default=False_): Determination of whether or not to shuffle the network edges (while preserving node degree) when loading network. This will change the network output of the function to the shuffled network.
    * **label_shuffle** (optional, _bool_, _default=False_): Determination of whether or not to shuffle the network node labels (while preserving network topology) when loading network. This will change the network output of the function to the shuffled network.
    * **verbose** (optional, _bool_, default=False): Verbosity flag for reporting on function progress.
+
   #### Returns:
    * **network** (_Networkx.Graph_):  Networkx object loaded from network file.
 

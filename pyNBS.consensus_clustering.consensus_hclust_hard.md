@@ -28,7 +28,7 @@ This function performs the consensus clustering step in the pyNBS algorithm. Thi
      * ```save_args['job_name']```: A string containing a file prefix for the results saved in ```save_args['outdir']```. Otherwise the similarity table file name will default to ```cc_matrix.csv```, and the cluster assignment file name will default to ```cluster_assignments.csv```.
      
   #### Returns:
-   * **cc_hard_sim_table** (_pandas.DataFrame_): The patient-by-patient co-clustering matrix. Each element is the proportion of times each pair of patients were clustered together across all H matrices in the ```Hlist``` in which both patients are present. This linkage map is used along with ```Z``` in the [```plot_cc_map```][plot_cc_map_fxn_doc] function to plot the co-clustering map.
+   * **cc_hard_sim_table** (_pandas.DataFrame_): The patient-by-patient co-clustering matrix. Each element is the proportion of times each pair of patients were clustered together across all H matrices in the ```Hlist``` in which both patients are present. This matrix is used along with ```Z``` in the [```plot_cc_map```][plot_cc_map_fxn_doc] function to plot the co-clustering map.
    * **Z** (_numpy.ndarray_): Linkage map of patients. This is the result of calling the [```scipy.cluster.hierarchy.linkage```][linkage_doc] function on the distance matrix: 1-```cc_hard_sim_table```. This linkage map is used along with ```cc_hard_sim_table``` in the [```plot_cc_map```][plot_cc_map_fxn_doc] function to plot the co-clustering map.
    * **cluster_assign** (_pandas.Series_): This is a two-column vector assigning each patient to a single cluster based on cutting the hierarchical tree constructed by ```Z```.
 

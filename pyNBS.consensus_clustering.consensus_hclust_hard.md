@@ -1,4 +1,4 @@
-This function performs the consensus clustering step in the pyNBS algorithm. This particular consensus clustering method was adapted from the method first described by [(Monti et al. 2003)](https://link.springer.com/article/10.1023/A:1023949509487). The consensus clustering method has the following steps:
+This function performs the consensus clustering step in the pyNBS algorithm. This function requires a list of H factor matrices (```Hlist``` below) generated after multiple iterations of the pyNBS algorithm. This particular consensus clustering method was adapted from the method first described by [(Monti et al. 2003)](https://link.springer.com/article/10.1023/A:1023949509487). The consensus clustering method has the following steps:
 
 **1. Construct patient co-clustering matrix (```cc_hard_sim_table```)**
    1. For each H factor matrix: Find the column-wise argmax of each row and assign the patient to that cluster number (hard clustering).
@@ -18,7 +18,7 @@ This function performs the consensus clustering step in the pyNBS algorithm. Thi
   **```consensus_hclust_hard(```**_```Hlist, k=3, hclust_linkage_method='average', hclust_linkage_metric='euclidean', verbose=True, **save_args```_**```)```**
 
   #### Parameters:  
-   * **Hlist** (required, _list_): A list of "H matrices" produced from [```mixed_netNMF```](https://github.com/huangger/pyNBS/wiki/pyNBS.pyNBS_core.mixed_netNMF) function. Each H factor matrix must be a pandas DataFrame of size p-by-k, where p is the number of patients and k is the number of clusters. 
+   * **Hlist** (required, _list_): A list of "H matrices" produced from the [```mixed_netNMF```][netNMF_fxn_doc] or [```NBS_single```][NBS_single_fxn_doc] function. Each H factor matrix must be a pandas DataFrame of size p-by-k, where p is the number of patients and k is the number of clusters. 
    * **k** (optional, _int_, _default=3_): Number of patient clusters to construct. k must be equal to the number of columns in each H factor matrix in ```Hlist```.
    * **hclust_linkage_method** (optional, _str_, default='average'): The hiearchical clustering linkage method to use. Other methods are described in the [```scipy.cluster.hierarchy.linkage```][linkage_doc] documentation.
    * **hclust_linkage_metric** (optional, _str_, default='euclidean'): The distance metric to use when constructing the linkage map of patients to be clustered in each H matrix. Other distance measures are described in the [```scipy.spatial.distance.pdist```](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.distance.pdist.html) documentation.
@@ -33,4 +33,6 @@ This function performs the consensus clustering step in the pyNBS algorithm. Thi
    * **cluster_assign** (_pandas.Series_): This is a two-column vector assigning each patient to a single cluster based on cutting the hierarchical tree constructed by ```Z```.
 
 [linkage_doc]: https://docs.scipy.org/doc/scipy/reference/generated/scipy.cluster.hierarchy.linkage.html
+[NBS_single_fxn_doc]: https://github.com/huangger/pyNBS/wiki/pyNBS.pyNBS_single.NBS_single
+[netNMF_fxn_doc]: https://github.com/huangger/pyNBS/wiki/pyNBS.pyNBS_core.mixed_netNMF
 [plot_cc_map_fxn_doc]: https://github.com/huangger/pyNBS/wiki/pyNBS.pyNBS_plotting.plot_cc_map

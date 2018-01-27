@@ -14,7 +14,7 @@ This function performs subsampling of the rows and columns of the binary somatic
    * **propNet** (optional, _Networkx.Graph_, _default=None_): NetworkX object loaded from network file. If no network is given, then the subsampled somatic mutation data will not be restricted to any network gene space.
    * **pats_subsample_p** (optional, _float_, _default=0.8_): Proportion of rows (patients/samples) in ```sm_mat``` to subsample when performing subsampling. Range is (0.0-1.0] and the value must be able to be converted to a Python float. Setting this value to ```1``` will simply shuffle the ```sm_mat``` data rows, but not cause any subsampling of the rows.
    * **gene_subsample_p** (optional, _float_, _default=0.8_): Proportion of columns (mutated genes) in ```sm_mat``` to subsample when performing subsampling. Range is (0.0-1.0] and the value must be able to be converted to a Python float. Setting this value to ```1``` will simply shuffle the ```sm_mat``` data columns, but not cause any subsampling of the columns.
-
+  * **min_muts** (optional, _int_, _default=10_): Minimum number of mutation counts for filtering.
   #### Returns:
    * **gind_sample_filt** (_pandas.DataFrame_): The subsampled ```sm_mat``` data. The dimensions of ```gind_sample_filt``` depend on the ```pats_subsample_p``` parameter, the ```gene_subsample_p``` parameter, and whether or not a network is passed to ```propNet```.
 

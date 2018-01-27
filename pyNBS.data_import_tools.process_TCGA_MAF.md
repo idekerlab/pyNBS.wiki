@@ -15,4 +15,5 @@ This function is a helper function used to construct a [somatic mutation data fi
    * **None** 
 
 ---
-#### Additional notes about this function: While this function does not natively return any objects, this helper function should produce a valid [binary somatic mutation file](https://github.com/huangger/pyNBS/wiki/Somatic-Mutation-Data-File-Format) at the ```save_path``` location that can then be used in the pyNBS algorithm.
+#### Additional notes about this function: 
+While this function does not natively return any objects, this helper function should produce a valid [binary somatic mutation file](https://github.com/huangger/pyNBS/wiki/Somatic-Mutation-Data-File-Format) at the ```save_path``` location that can then be used in the pyNBS algorithm.

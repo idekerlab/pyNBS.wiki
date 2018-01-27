@@ -1,4 +1,4 @@
-This function loads network from a file as unweighted network. If a weighted network is provided, it will only read edges as first two columns, all other columns will be ignored. The file format for the network can be found on [this page][network_file_fmt].
+This function loads network from a file as unweighted network. If a weighted network is provided, it will only read edges as first two columns, all other columns will be ignored. The file format for the network can be found on [this page][network_file_fmt]. The resulting network constructed by this function will be used throughout the pyNBS algorithm.
 
 ---
   #### Function Call:

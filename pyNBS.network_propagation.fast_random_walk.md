@@ -10,10 +10,10 @@ This function also concatenates the new propagated values over the genes of the 
    * **alpha** (required, _float_, _default=0.7_): Propagation constant to use in the propagation of mutations over molecular network. Range is 0.0-1.0 exclusive. See [```network_propagation```][network_propagation_fxn_doc] for more details.
    * **binary_mat** (required, _numpy.ndarray_): Binary somatic matrix with only columns for only genes the network genes to be propagated over. Column order must be the same as row and column order of subgraph_norm. Row order must match that of prop_data.
    * **subgraph_norm** (required, _numpy.ndarray_): Array of normalized adjacency matrix of graph or subgraph binary mutations will be propagated over. Recommended to be constructed using [```normalize_network```][normalize_network_fxn_doc] function.
-   * **prop_data** (required, _numpy.ndarray_): Array of previously computed propagated profiles over other subgraphs in the network. If no other propagated profiles have been computed, [```network_propagation```][network_propagation_fxn_doc] will pass a single empty column vector with size equal to the number of rows in binary_mat. This column will be removed after all subgraphs have been propagated over in [```network_propagation```][network_propagation_fxn_doc]. 
+   * **prop_data_prev** (required, _numpy.ndarray_): Array of previously computed propagated profiles over other subgraphs in the network. If no other propagated profiles have been computed, [```network_propagation```][network_propagation_fxn_doc] will pass a single empty column vector with size equal to the number of rows in binary_mat. This column will be removed after all subgraphs have been propagated over in [```network_propagation```][network_propagation_fxn_doc]. 
 
   #### Returns:
-   * **prop_data_add** (_pandas.DataFrame_): The network-smoothed somatic mutation profiles over the provided network, or network subgraph appended to previously computed somatic mutation profiles (if applicable).
+   * **prop_data_add** (_pandas.DataFrame_): The network-smoothed somatic mutation profiles over the provided network, or network subgraph appended to previously computed somatic mutation profiles ```prop_data_prev``` (if applicable).
 
 [network_propagation_fxn_doc]: https://github.com/huangger/pyNBS/wiki/pyNBS.network_propagation.network_propagtion
 [normalize_network_fxn_doc]: https://github.com/huangger/pyNBS/wiki/pyNBS.network_propagation.normalize_network

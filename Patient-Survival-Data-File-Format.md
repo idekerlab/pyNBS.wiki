@@ -10,7 +10,8 @@ TCGA-4Z-AA84    0             0               460                    460
 TCGA-4Z-AA89    0             0               1029                   1029
 
 ```
-At this time, the patient survival table must currently have the column headers as seen above. The column headers and the values for each column are as follows:
+At this time, the patient survival table must currently have the column headers as seen above. The column headers and the values for each column are described below:  
+
 __Survival Table Column Headers:__
  - `vital_status`: Binary (0/1) value of whether or not the patient is alive (censored). 0 for alive, 1 for dead.
  - `days_to_death`: If the patient has a death event in the `vital_status` column, this is the number of days the patient survived from diagonsis. Otherwise the value is 0 if the patient is still alive.

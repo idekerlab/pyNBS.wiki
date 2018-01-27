@@ -12,7 +12,7 @@ This function plots the co-clustering map, which is a visual representation of t
    * **verbose** (optional, _bool_, _default=True_): Verbosity flag to indicate when the function is done running.
    * **\*\*save_args** (optional, _dict_, _default=None_): Dictionary of strings for saving results.
      * ```save_args['outdir']```: A string containing the directory path of which to save the co-clustering map. If this parameter is given within **save_args, the function will automatically write the co-clustering map as a .png to this location.
-     * ```save_args['job_name']```: A string containing a file prefix for the co-clustering map saved in ```save_args['outdir']```. Otherwise the base file name will default to ```cc_map.png```
+     * ```save_args['job_name']```: A string containing a file prefix for the co-clustering map saved in ```save_args['outdir']```. Otherwise the base file name will default to ```cc_map.png```. The `job_name` will also show up in the title of the plot.
 
   #### Returns:
    * **None**: This function does not return anything, it will only plot the co-clustering map and save it to file.

@@ -1,4 +1,5 @@
-The binary somatic mutation data file can be represented in two file formats:  <br>
+The binary somatic mutation data file is loaded for usage by the pyNBS algorithm using the [```load_binary_mutation-data```][load_sm_mat_fxn_doc] function. The binary somatic mutation data file can be represented in two file formats:  <br>
+
 ##### **List Format** 
 The default format for the binary somatic mutation data file is the list format. This file format is a 2-column csv or tsv list where the 1st column is a sample/patient and the 2nd column is a gene mutated in the sample/patient. There are no headers in this file format. Loading data with the list format is typically faster than loading data from the matrix format.The following text is the list representation of the matrix above.
 ```
@@ -19,5 +20,7 @@ The matrix binary somatic mutation data format is a binary csv or tsv matrix wit
 |TCGA-24-1847|0|0|1|
 |TCGA-42-2589|1|0|0|
 
-### Note
+#### Note
 All somatic mutation data used in our examples can be found [here](https://github.com/huangger/pyNBS/tree/master/Examples/Example_Data/Mutation_Files).
+
+[load_sm_mat_fxn_doc]: https://github.com/huangger/pyNBS/wiki/pyNBS.data_import_tools.load_binary_mutation_data

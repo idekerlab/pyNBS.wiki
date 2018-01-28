@@ -19,10 +19,10 @@ Unfortunately, we do not believe that pyNBS will work with Python 3 at this time
 
 ### How do I install the pyNBS package?
 In order to install the pyNBS package from this repository, please follow these steps:  
-0. Install Python 2.7 and the required dependencies described above.
-1. Clone the repository to your local drive.
-2. Navigate into the root folder of the pyNBS directory on your local drive
-3. Execute following command:  
+1. Install Python 2.7 and the required dependencies described above.
+2. Clone the repository to your local drive.
+3. Navigate into the root folder of the pyNBS directory on your local drive
+4. Execute following command:  
 ```python setup.py install```
 
 ### How do I use the pyNBS package?

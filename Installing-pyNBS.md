@@ -18,7 +18,7 @@ If you already have Python 2.7 installed, but are missing some of the dependenci
 Unfortunately, we do not believe that pyNBS will work with Python 3 at this time. As the dependencies of pyNBS begin to no longer support Python 2.7 or deprecate old functions, we will attempt to migrate the code base to support Python 3.
 
 ### How do I install the pyNBS package?
-In order to install the pyNBS package from this repository, please follow these steps:
+In order to install the pyNBS package from this repository, please follow these steps:  
 0. Install Python 2.7 and the required dependencies described above.
 1. Clone the repository to your local drive.
 2. Navigate into the root folder of the pyNBS directory on your local drive

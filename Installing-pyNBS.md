@@ -1,13 +1,13 @@
 ### What Python dependencies do I need to install to run pyNBS?
 Currently, pyNBS requires any version of Python 2.7 and the following dependencies:
-  - [Lifelines][lifelines] v0.9.1+
+  - [Lifelines][lifelines] 0.9.1+
   - [NetworkX](https://networkx.github.io/documentation/latest/index.html) v1.11+
-  - [Numpy](http://www.numpy.org/) v1.11.0+
-  - [Matplotlib](https://matplotlib.org/) v1.5.1+
-  - [Pandas](https://pandas.pydata.org/) v0.19.0+
-  - [Scipy](http://www.scipy.org/) v0.17.0+
-  - [Scikit-learn](http://scikit-learn.org/stable/) v0.17.1+
-  - [Seaborn](https://seaborn.pydata.org/) v0.7.1+
+  - [Numpy](http://www.numpy.org/) 1.11.0+
+  - [Matplotlib](https://matplotlib.org/) 1.5.1+
+  - [Pandas](https://pandas.pydata.org/) 0.19.0+
+  - [Scipy](http://www.scipy.org/) 0.17.0+
+  - [Scikit-learn](http://scikit-learn.org/stable/) 0.17.1+
+  - [Seaborn](https://seaborn.pydata.org/) 0.7.1+
 
 ### How do I install Python and the dependencies needed to run pyNBS?
 If you do not already have Python 2.7 installed, we recommend that you **_download and install the Anaconda Distribution of Python 2.7_**. Installing this Python distribution will also install 7 of the 8 dependencies of this package mentioned above. Instructions for installing the latest Anaconda Python 2.7 distribution can be found [**here**][anaconda]. The only missing dependency from this Python distribution is the Lifelines package, and instructions for Lifelines can be found on their documentation page [**here**][lifelines].

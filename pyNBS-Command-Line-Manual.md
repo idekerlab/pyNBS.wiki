@@ -1,5 +1,5 @@
 To execute the NBS algorithm from a command line script, we have provided a Python script,
-[ ```run_pyNBS.py```][run_pyNBS] that wraps the pyNBS package into a single executable line from the command line. We have also provided a template bash shell script that the user can edit which will generate the custom pyNBS command for them. The python script requires Python 2.7, pyNBS and all of its dependencies to be [already installed](https://github.com/huangger/pyNBS/wiki/Installing-pyNBS). To see the help manual and parameters for [```run_pyNBS.py```][run_pyNBS] in the terminal, please use the command:  
+[ ```run_pyNBS.py```][run_pyNBS] that wraps the pyNBS package into a single executable line from the command line. We have also provided a [template bash shell script]() that the user can edit which will generate the custom pyNBS command for them. The python script requires Python 2.7, pyNBS and all of its dependencies to be [already installed](https://github.com/huangger/pyNBS/wiki/Installing-pyNBS). To see the help manual and parameters for [```run_pyNBS.py```][run_pyNBS] in the terminal, please use the command:  
 ```Python run_pyNBS.py -h```
 
 We also describe the parameters for [```run_pyNBS.py```][run_pyNBS] here:

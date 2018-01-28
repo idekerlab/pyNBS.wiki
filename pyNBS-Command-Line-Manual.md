@@ -1,5 +1,29 @@
-In folder [Example_Command_Line_Tools](https://github.com/huangger/pyNBS/tree/master/Example_Command_Line_Tools), We provide python script to run pyNBS from terminal. We also provide a bash script templete that runs ```run_pyNBS.py```. <br>
-Execute the following command to view parameter/option documentation:<br>
-```Python run_pyNBS.py -h``` <br>
-Run ```Python run_pyNBS.py``` with desired parameters and options in documentation.<br>
-Or modify  ```example_runpyNBS.sh``` with desired parameters and options and run ```bash example_runpyNBS.sh```. 
+To execute the NBS algorithm from a command line script, we have provided a Python script,
+[ ```run_pyNBS.py```][run_pyNBS] that wraps the pyNBS package into a single executable line from the command line. We have also provided a template bash shell script that the user can edit which will generate the custom pyNBS command for them. The python script requires Python 2.7, pyNBS and all of its dependencies to be [already installed](https://github.com/huangger/pyNBS/wiki/Installing-pyNBS). To see the help manual and parameters for [```run_pyNBS.py```][run_pyNBS] in the terminal, please use the command:  
+```Python run_pyNBS.py -h```
+
+We also describe the parameters for [```run_pyNBS.py```][run_pyNBS] here:
+#### Required parameters
+ * ```sm_data_file``` Path to binary mutation matrix file. May be a delimited matrix (with headers) or a delimited 2-column list where each line is a sample and the gene mutated separated by a common delimiter. See the [somatic mutation data file documentation][sm_data_file] for additional details on the file format of ```sm_data_file```.
+ * ```network_file``` Path to molecular network file. File must be a delimited table with at least 2 columns where each line is a gene interaction separated by a common delimiter and the first 2 columns represent interacting proteins. See the [network file documentation][network_file] for additional details on the file format of ```network_file```.
+
+#### Optional parameters
+ * ```-h, --help``` Show the Python help manual for this function
+ * ```-params, --params_file``` Optional path to [pyNBS parameters file][params_file]. If no file is given, default values for all internal pyNBS parameters will be set. If file is given, the default values of internal pyNBS parameters given in the file will be overwritten by the values in the file. Exceptions to this rule are parameter values that are given to ```run_pyNBS.py``` from the command line. Command line entered parameters will supersede any parameter file or default parameter values. See the [pyNBS parameters file documentation][params_file] for additional parameter details and file format.
+ * ```-o, --outdir``` Path to an output directory for saving pyNBS results. This value will be passed into  ```**saveargs['outdir']``` for the functions in called by pyNBS that are expected to save some output. Each function already has a default set as to whether or not that step will save the output to file. Parameters for changing which files in the pyNBS to save can be changed in the [pyNBS parameters file][params_file]. ```run_pyNBS.py``` will attempt to create the directory at the ```outdir``` file path if it does not already exist. The default folder for ```outdir`` if this parameter is not given is the current working directory if it is not pre-set by a parameter file.
+ * ```-j, --job_name``` The filename prefix used to tag the files saved by a particular run of pyNBS. This value will be passed into ```**saveargs['job_name']``` for functions being passed tje ```**save_args``` dictionary.
+ * ```-a, --alpha``` Propagation constant to use in the propagation of mutations over molecular network. The range of this value should be from 0.0-1.0 inclusive and the fefault value is set at 0.7. For additional information on this parameter, please see the documentation for the [```network_propagation```][prop_fxn] function. For supplemental analysis on this parameter, please see the [pyNBS parameter benchmarking supplemental notebook]().
+ * ```-k, --K``` This is the number of clusters to stratify the patient samples into in the NBS algorithm. This parameter will be used as the ```k``` parameter in the [```mixed_netNMF```][netNMF_fxn], [```NBS_single```][NBS_single_fxn] and [```consensus_hclust_hard```][cc_fxn] functions. For supplemental analysis on this parameter, please see the [pyNBS parameter benchmarking supplemental notebook]().
+ * ```-n, --niter``` The number of iterations to perform the core pyNBS steps (sub-sampling, propagation and network-regularized NMF) for consensus clustering. This is the number of times [```NBS_single```][NBS_single_fxn] will be called before the [```consensus_hclust_hard```][cc_fxn] function is called.
+ * ```-surv, --survival_data``` Optional path to patient clinical data. If given, (either by command line or params file pyNBS will attempt to perform survival analysis and plot a Kaplan-Meier plot. Otherwise, no survival analysis will be performed. The file must be 5-column delimited file and is described in detail in the [survival data file format page][surv_data_file].
+ * ```-nv, --no_verbose``` Verbosity flag for suppressing reporting of pyNBS algorithm progress. Not using this flag will use verbose reporting (default behavior).
+
+[cc_fxn]: https://github.com/huangger/pyNBS/wiki/pyNBS.consensus_clustering.consensus_hclust_hard
+[NBS_single_fxn]: https://github.com/huangger/pyNBS/wiki/pyNBS.pyNBS_single.NBS_single
+[netNMF_fxn]: https://github.com/huangger/pyNBS/wiki/pyNBS.pyNBS_core.mixed_netNMF
+[network_file]: https://github.com/huangger/pyNBS/wiki/Molecular-Network-File-Format
+[params_file]: https://github.com/huangger/pyNBS/wiki/pyNBS-Parameters-File
+[prop_fxn]: https://github.com/huangger/pyNBS/wiki/pyNBS.network_propagation
+[run_pyNBS]: https://github.com/huangger/pyNBS/blob/master/Examples/run_pyNBS.py
+[sm_data_file]: https://github.com/huangger/pyNBS/wiki/Somatic-Mutation-Data-File-Format
+[surv_data_file]: https://github.com/huangger/pyNBS/wiki/Patient-Survival-Data-File-Format

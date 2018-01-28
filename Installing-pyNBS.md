@@ -26,14 +26,9 @@ In order to install the pyNBS package from this repository, please follow these 
 
 ### How do I use the pyNBS package?
 There are two ways to perform the NBS algorithm with the pyNBS package:  
-#### 1. From a Jupyter notebook 
-In folder [Example_Notebooks](https://github.com/huangger/pyNBS/tree/master/Example_Notebooks), We provide 6 example notebooks. ```OV_run_pyNBS_Hofree.ipynb``` and ```UCEC_run_pyNBS_Hofree.ipynb```are 2 Jyputer Notebooks that use Ovarian cancer and Uterine cancer data same as [Nature Methods Hofree et al 2013 paper](https://www.nature.com/nmeth/journal/v10/n11/full/nmeth.2651.html) and successfully replicate the paper result using pyNBS. Data can be found in ```data/``` folder. See the ```OV_run_pyNBS_Hofree.ipynb``` and ```UCEC_run_pyNBS_Hofree.ipynb``` jupyter notebook for algorithmic details.
-#### 2. From a command line script
-In folder [Example_Command_Line_Tools](https://github.com/huangger/pyNBS/tree/master/Example_Command_Line_Tools), We provide python script to run pyNBS from terminal. We also provide a bash script templete that runs ```run_pyNBS.py```. <br>
-Execute the following command to view parameter/option documentation:<br>
-```Python run_pyNBS.py -h``` <br>
-Run ```Python run_pyNBS.py``` with desired parameters and options in documentation.<br>
-Or modify  ```example_runpyNBS.sh``` with desired parameters and options and run ```bash example_runpyNBS.sh```. 
+ - [**From a Jupyter notebook**](https://github.com/huangger/pyNBS/wiki/pyNBS-Command-Line-Manual)
+ - [**From a command line script**](https://github.com/huangger/pyNBS/wiki/pyNBS-Jupyter-Notebook-Examples)
+
 
 [anaconda]: https://www.anaconda.com/download/
 [lifelines]: http://lifelines.readthedocs.io/en/latest/

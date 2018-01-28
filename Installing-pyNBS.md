@@ -10,7 +10,7 @@ Currently, pyNBS requires any version of Python 2.7 and the following dependenci
   - [Seaborn](https://seaborn.pydata.org/) v0.7.1+
 
 ### How do I install Python and the dependencies needed to run pyNBS?
-If you do not already have Python 2.7 installed, we recommend that you download the Anaconda Distribution of **_Python 2.7_*. Installing this Python distribution will also install 7 of the 8 dependencies of this package mentioned above. Instructions for installing the latest Anaconda **_Python 2.7_** distribution can be found [**here**][anaconda]. The only missing dependency from this Python distribution is the Lifelines package, and instructions for Lifelines can be found on their documentation page [**here**][lifelines].
+If you do not already have Python 2.7 installed, we recommend that you download the Anaconda Distribution of **_Python 2.7_**. Installing this Python distribution will also install 7 of the 8 dependencies of this package mentioned above. Instructions for installing the latest Anaconda **_Python 2.7_** distribution can be found [**here**][anaconda]. The only missing dependency from this Python distribution is the Lifelines package, and instructions for Lifelines can be found on their documentation page [**here**][lifelines].
 
 If you already have Python 2.7 installed, but are missing some of the dependencies described above, we recommend that you visit the the documentation pages linked above and follow their instructions to install the individual packages you are missing. If you have challenges installing the packages above, we recommend re-installing Python 2.7 using the Anaconda distribution.
 

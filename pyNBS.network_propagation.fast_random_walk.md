@@ -4,7 +4,7 @@ This function also concatenates the new propagated values over the genes of the 
 
 ---
   #### Function Call:
-  **```network_propagation(```**_```network, binary_matrix, alpha=0.7, symmetric_norm=False, verbose=True, **save_args```_**```)```**
+  **```fast_random_walk(```**_```alpha, binary_mat, subgraph_norm, prop_data_prev```_**```)```**
 
   #### Parameters:  
    * **alpha** (required, _float_, _default=0.7_): Propagation constant to use in the propagation of mutations over molecular network. Range is 0.0-1.0 exclusive. See [```network_propagation```][network_propagation_fxn_doc] for more details.

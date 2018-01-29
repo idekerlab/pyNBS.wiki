@@ -14,7 +14,7 @@ This function initializes two random H and W matrices and then mixes two types o
 Then, the function uses a non-negative least squares approach to update the patient cluster (k-by-patients) factor matrix (also referred to as the H matrix throughout the wiki). The original Matlab code used a custom implementation of this function developed by [Li and Agnom][Li Agnom paper], but we use the [scipy implementation of the non-negative least squares algorithm](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.nnls.html#scipy.optimize.nnls).
 
   #### Function Call:
-  **```mixed_netNMF(```**_```data, KNN_glap, k=4, gamma=200, maxiter=250, eps=1e-15, err_tol=1e-4, err_delta_tol=1e-4, verbose=False```_**```)```**
+  **```mixed_netNMF(```**_```data, KNN_glap, k=4, l=200, maxiter=250, eps=1e-15, err_tol=1e-4, err_delta_tol=1e-4, verbose=False```_**```)```**
 
   #### Parameters:
    * **data** (required, _numpy.ndarray_): _Transposed_ binary somatic matrix loaded from file. This is a matrix of the binary somatic mutation profiles of the cohort to perform pyNBS on. However, for this function, the input data matrix will be transposed to better align with the objective function described above. Therefore, in this case the rows of ```data``` are genes of the patient profiles and the columns of ```data``` are patients/samples (transposed vs the output of [```load_binary_mutation_data```](https://github.com/huangger/pyNBS/wiki/pyNBS.data_import_tools.load_binary_mutation_data). _The rows of this matrix must be the same order as the rows/columns of ```KNN_glap``` (see below)._

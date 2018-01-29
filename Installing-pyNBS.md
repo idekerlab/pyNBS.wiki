@@ -27,8 +27,8 @@ In order to install the pyNBS package from this repository, please follow these 
 
 ### How do I use the pyNBS package?
 There are two ways to perform the NBS algorithm with the pyNBS package:  
- - [**From a Jupyter notebook**](https://github.com/huangger/pyNBS/wiki/pyNBS-Command-Line-Manual)
- - [**From a command line script**](https://github.com/huangger/pyNBS/wiki/pyNBS-Jupyter-Notebook-Examples)
+ - [**From a Jupyter notebook**](https://github.com/huangger/pyNBS/wiki/pyNBS-Jupyter-Notebook-Examples)
+ - [**From a command line script**](https://github.com/huangger/pyNBS/wiki/pyNBS-Command-Line-Manual)
 
 
 [anaconda]: https://www.anaconda.com/download/

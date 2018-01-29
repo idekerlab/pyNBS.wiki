@@ -30,9 +30,9 @@ node_label_shuffle,False
 All parameters that can be edited by this file are described below. For additional details of each parameter, please see the linked function.
 
 #### Overall pyNBS parameters
-* **verbose** (_bool_, _default=True_)
-* **job_name** (_str_, _default = ‘pyNBS’_)
-* **outdir** (_str_,_default = ‘./Results/’_)
+* **verbose** (_bool_, _default=True_): Verbosity flag for reporting on function progress.
+* **job_name** (_str_, _default = ‘pyNBS’_): Filename prefix used to tag a particular run of pyNBS.
+* **outdir** (_str_,_default = ‘./Results/’_): Path to output directory. pyNBS will attempt to create the directory at the file path if it does not already exist. Default output folder will be current working directory unless otherwise defined by params_file.
 #### Data Loading Parameters
 * **net_filedelim** (_str_, _default='\t'_): Delimiter used in network file between columns. This parameter is the ```delimiter``` parameter in [```load_network_file```](https://github.com/huangger/pyNBS/wiki/pyNBS.data_import_tools.load_network_file). 
 * **mut_filetype** (_str_, _default= 'matrix'_): File structure of binary mutation data. There are two options: matrix or list. This parameter is the ```filetype``` parameter in [```load_binary_mutation_data```](https://github.com/huangger/pyNBS/wiki/pyNBS.data_import_tools.load_binary_mutation_data).

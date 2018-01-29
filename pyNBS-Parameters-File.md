@@ -6,7 +6,7 @@ The parameter configuration file is a 2-column comma-separated text file where t
  - This file will be read in by the [```load_params```](https://github.com/huangger/pyNBS/wiki/pyNBS.data_import_tools.load_params) function.
  - If no parameter file path is given, default parameters will be set instead (see documentation for details and default values). 
  - Blank lines and lines starting with "#" will be ignored.
- - The parameter file may include as many or as few of the parameters from the pyNBS overall parameter space (see all possible parameters below). For examples of two parameter files see: [```./OV_run_pyNBS_Hofree_params.csv```]() VS [```./run_pyNBS_default_params.csv```](https://github.com/huangger/pyNBS/blob/master/Examples/run_pyNBS_default_params.csv)
+ - The parameter file may include as many or as few of the parameters from the pyNBS overall parameter space (see all possible parameters below). For examples of two parameter files see: [```./OV_run_pyNBS_Hofree_params.csv```]() VS [```./run_pyNBS_default_params.csv```](https://github.com/huangger/pyNBS/blob/master/Examples/run_pyNBS_params/run_pyNBS_default_params.csv)
 
 An excerpt of the the full default parameters file is given below:  
 ```

@@ -9,8 +9,7 @@ However, this function is written to be intentionally flexible such that there a
 
 ---
   #### Function Call:
-  **```NBS_single(```**_```sm_mat, regNet_glap, propNet=None, propNet_kernel=None, 
-    qnorm_data=True, k=3, verbose=False, **kwargs```_**```)```**
+  **```NBS_single(```**_```sm_mat, regNet_glap, propNet=None, propNet_kernel=None, k=3, verbose=False, **kwargs```_**```)```**
 
   #### Parameters:  
    * **sm_mat** (required, _pandas.DataFrame_): Binary somatic matrix loaded from file. This is a matrix of the binary somatic mutation profiles of the cohort to perform pyNBS on. Rows are patients/samples and the columns are genes that are mutated in those tumors.

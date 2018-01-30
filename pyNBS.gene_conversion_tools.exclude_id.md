@@ -1,4 +1,5 @@
 This function is used to determine if id to be input is a valid gene name. A valid gene name should not contain parentheses or quotations or whitespace. This function also optionally removes strings that is not desired in the input. 
+
 ---
   #### Function Call:
   **```exclude_id(```**_```name, bad_prefixes=None```_**```)```**

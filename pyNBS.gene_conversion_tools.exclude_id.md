@@ -1,4 +1,4 @@
-This function is used to determine if id to be input is a valid gene name. A valid gene name should not contain parentheses or quotations or whitespace. This function also optionally removes strings that is not desired in the input. 
+This function is used to determine if id to be input is a valid gene name. A valid gene name should not contain parentheses or quotations or whitespace. This function also optionally removes strings that is not desired in the input. This function is a helper function of [```query_constructor```](https://github.com/huangger/pyNBS/wiki/pyNBS.gene_conversion_tools.query_constructor)
 
 ---
   #### Function Call:

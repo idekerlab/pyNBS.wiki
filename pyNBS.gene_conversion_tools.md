@@ -1,4 +1,4 @@
-```gene_conversion_tools``` is a module that contains functions for constructing the Cancer Subnetwork.
+```gene_conversion_tools``` is a module that contains functions for constructing the Cancer Subnetwork and mapping gene names to HGNC symbols.
 
 ## Functions in this module
 This module contains the following functions:

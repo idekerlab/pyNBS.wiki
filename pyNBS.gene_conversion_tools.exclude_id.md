@@ -7,5 +7,5 @@ This function is used to determine if id to be input is a valid gene name. A val
   #### Parameters:  
    * **name** (required, _str_): A string of interest to be checked by the function.
    * **bad_prefixes** (optional, _str_, default=None): Prefix that is not desired in the input name. 
-  #### Returns:
-   * **valid_name** (_str_): A string that is a valid gene name and does not include undesired string. 
+  #### Returns: 
+   (_bool_) : Returns true if the given name contains invalid string, and false otherwise.

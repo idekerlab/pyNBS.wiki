@@ -4,6 +4,7 @@ Currently, pyNBS requires any version of Python 2.7 and the following dependenci
   - [NetworkX](https://networkx.github.io/documentation/latest/index.html) v1.11+
   - [Numpy](http://www.numpy.org/) 1.11.0+
   - [Matplotlib](https://matplotlib.org/) 1.5.1+
+  - [MKL](https://github.com/ContinuumIO/mkl-service) 1.1.2+
   - [Pandas](https://pandas.pydata.org/) 0.19.0+
   - [Scipy](http://www.scipy.org/) 0.17.0+
   - [Scikit-learn](http://scikit-learn.org/stable/) 0.17.1+

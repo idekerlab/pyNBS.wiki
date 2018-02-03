@@ -5,7 +5,7 @@ Currently, pyNBS requires any version of Python 2.7 and the following dependenci
   - [Numpy](http://www.numpy.org/) 1.11.0+
   - [Matplotlib](https://matplotlib.org/) 1.5.1+
   - [MKL](https://github.com/ContinuumIO/mkl-service) 1.1.2+    
-  A note on the "MKL" package. If the user does not already have this package, we highly recommend using the Anaconda distribution of Python 2.7 (described below) to install MKL. MKL is not necessarily required for pyNBS to run, but if running the command line script for pyNBS, it will be necessary if you would like to limit the number of threads used by the pyNBS process.
+  A note on the "MKL" package. If the user does not already have this package, we highly recommend using the Anaconda distribution of Python 2.7 (described below) to install MKL. MKL is not necessarily required for pyNBS to run (only applicable for computers with Intel processors), but if running the command line script for pyNBS, it will be necessary if the user would like to limit the number of threads used by the pyNBS process.
   - [Pandas](https://pandas.pydata.org/) 0.19.0+
   - [Scipy](http://www.scipy.org/) 0.17.0+
   - [Scikit-learn](http://scikit-learn.org/stable/) 0.17.1+

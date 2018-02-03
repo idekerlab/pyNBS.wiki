@@ -2,7 +2,7 @@ To execute the NBS algorithm from a command line script, we have provided a Pyth
 [ ```run_pyNBS.py```][run_pyNBS] that wraps the pyNBS package into a single executable line from the command line. We have also provided a [template bash shell script]() that the user can edit which will generate a custom pyNBS command for them. The python script requires Python 2.7, pyNBS and all of its dependencies to be [already installed](https://github.com/huangger/pyNBS/wiki/Installing-pyNBS). To see the help manual and parameters for [```run_pyNBS.py```][run_pyNBS] in the terminal, please use the command:  
 ```Python run_pyNBS.py -h```
 
-### Notes about ```run_pyNBS.py```:
+#### Notes about ```run_pyNBS.py```:
  - Parameters passed to the Python script will overwrite the associated default parameters or parameters set by the parameter file passed to ```-params```
  - pyNBS requires a network file and will construct both a [```Network Regularizer```](https://github.com/huangger/pyNBS/wiki/pyNBS.pyNBS_core.network_inf_KNN_glap) and ["network propagation kernel"][prop_fxn].
  - This script performs network propagation using the network kernel constructed and will use the network regularizer in netNMF.

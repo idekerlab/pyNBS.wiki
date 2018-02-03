@@ -1,5 +1,7 @@
 To execute the NBS algorithm from a command line script, we have provided a Python script,
-[ ```run_pyNBS.py```][run_pyNBS] that wraps the pyNBS package into a single executable line from the command line. We have also provided a [template bash shell script](https://github.com/huangger/pyNBS/blob/master/Examples/run_pyNBS_example.sh) that the user can edit, which will generate a custom pyNBS command for them. The python script requires Python 2.7, pyNBS and all of its dependencies to be [already installed](https://github.com/huangger/pyNBS/wiki/Installing-pyNBS). To see the help manual and parameters for [```run_pyNBS.py```][run_pyNBS] in the terminal, please use the command:  
+[ ```run_pyNBS.py```][run_pyNBS] that wraps the pyNBS package into a single executable line from the command line. We have also provided a [template bash shell script][bash_script] that the user can edit, which will generate a custom pyNBS command for them. The documentation to edit the bash shell script to generate a custom command line call can be found within the shell script itself, but it can also be viewed in it's entirety [here][bash_script].
+
+The python script requires Python 2.7, pyNBS and all of its dependencies to be [already installed](https://github.com/huangger/pyNBS/wiki/Installing-pyNBS). To see the help manual and parameters for [```run_pyNBS.py```][run_pyNBS] in the terminal, please use the command:  
 ```Python run_pyNBS.py -h```
 
 #### Notes about ```run_pyNBS.py```:
@@ -25,6 +27,7 @@ We also describe the parameters for [```run_pyNBS.py```][run_pyNBS] here:
  * ```-t, --threads``` The number of threads to be used by the pyNBS process. The default number of threads is set to 2 (not to be confused with the number of cores used). Certain processes will execute more quickly if more threads are used.
  * ```-nv, --no_verbose``` Verbosity flag for suppressing reporting of pyNBS algorithm progress. Not using this flag will use verbose reporting (default behavior).
 
+[bash_script]: https://github.com/huangger/pyNBS/blob/master/Examples/run_pyNBS_example.sh
 [cc_fxn]: https://github.com/huangger/pyNBS/wiki/pyNBS.consensus_clustering.consensus_hclust_hard
 [NBS_single_fxn]: https://github.com/huangger/pyNBS/wiki/pyNBS.pyNBS_single.NBS_single
 [netNMF_fxn]: https://github.com/huangger/pyNBS/wiki/pyNBS.pyNBS_core.mixed_netNMF

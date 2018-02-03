@@ -9,6 +9,7 @@ Currently, pyNBS requires any version of Python 2.7 and the following dependenci
   - [Scipy](http://www.scipy.org/) 0.17.0+
   - [Scikit-learn](http://scikit-learn.org/stable/) 0.17.1+
   - [Seaborn](https://seaborn.pydata.org/) 0.7.1+
+A note on the "MKL" package. We highly recommend using the Anaconda distribution of Python 2.7 (described below) to install MKL. MKL is not necessarily required for pyNBS to run, but if running the command line script for pyNBS, it will be necessary if you would like to limit the number of threads used by the pyNBS process.
 
 ### How do I install Python and the dependencies needed to run pyNBS?
 If you do not already have Python 2.7 installed, we recommend that you **_download and install the Anaconda Distribution of Python 2.7_**. Installing this Python distribution will also install 7 of the 8 dependencies of this package mentioned above. Instructions for installing the latest Anaconda Python 2.7 distribution can be found [**here**][anaconda]. The only missing dependency from this Python distribution is the Lifelines package, and instructions for Lifelines can be found on their documentation page [**here**][lifelines].
